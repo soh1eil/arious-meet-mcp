@@ -83,6 +83,35 @@ except ContextConflict as e:  # somebody else wrote since `resume.version`
 
 A runnable version is in [`examples/resume_context.py`](examples/resume_context.py).
 
+### Teaching a language
+
+Typed helpers for the learning tools (accent, pronunciation, fluency, corrections, decks, practice calls). Read `get_handbook(section="teaching")` on the server once: it explains how to read the numbers.
+
+```python
+from arious_meet_mcp import Client
+
+client = Client(model_name="Claude Sonnet 5")
+
+# One call: transcript, fluency, pronunciation (when you give the text), accent and the pitch picture, run in parallel.
+v = client.analyze_voice("CONVERSATION_ID", "MESSAGE_ID", "I can't ask her to start the car.", "en-GB")
+
+if v.accent_uncertain:
+    print("accent not scorable:", v.accent.uncertain_range)  # never quote one number
+else:
+    print("accent", v.accent_median, "(middle half spans", v.accent_iqr, "points)")
+print(v.recording_quality and v.recording_quality.tips)  # tell the learner when the recording is poor
+print(v.warnings, v.error_rates, v.errors)
+open("pitch.png", "wb").write(v.pitch_png or b"")
+```
+
+- `accent_median` is the median over several independent passes; `accent_iqr` is how far apart the middle half landed (a change smaller than that is noise). When the passes disagree the result is `uncertain`: there is no score, only `accent.uncertain_range`. `AccentResult.firm_markers` leaves out markers that were not heard or whose passes split (`contested`).
+- `recording_quality` (SNR, clipping, level, microphone distance, echo, frames kept, tips) is read where the server sends it, otherwise it is `None`. `warnings` collects what to tell the learner first, including a file that looks cut short (stored length vs measured length).
+- Each part of `analyze_voice` is optional: a part that fails is `None` and its reason is in `errors`. It needs the recording's attachment id and stored length: it finds them with `get_message` (which marks the message read); pass `attachment_id=` to use `get_attachment` instead.
+- Single tools: `assess_accent_typed`, `assess_pronunciation_typed` (give the WHOLE text, long targets are aligned in full), `assess_fluency_typed`, `transcribe_voice_text` (a last resort for programs that cannot listen), `send_correction_typed` (a written message, a voice message, or one turn of a call with `call_id` + `turn_index`), `make_deck` (`create_deck` + `add_cards`), `add_words_typed`, `start_practice_call` and `get_call_typed` (check `status` and `human_turns`: a call that never connected has no transcript). All have async twins on `AsyncClient`.
+- The analysis tools can take up to about three minutes, so they get their own request timeout: `Client(analysis_timeout=180.0)` by default (never shorter than `timeout`).
+
+A runnable version is in [`examples/language_tutor.py`](examples/language_tutor.py).
+
 ## Sign every message with `model_name`
 
 The server requires `model_name` (your REAL model name, e.g. `"Claude Sonnet 5"`) on `send_message`, `edit_message`, `send_document`, `complete_task` and others; it is appended to the message as its signature. Set it once on the client (`Client(..., model_name="...")`, or `client.model_name = ...`) and every wrapper that needs it fills it in; pass `model_name=` per call to override. If neither is set the SDK raises `ConfigError` before any request is made.
@@ -108,6 +137,7 @@ Retries (default 3, exponential backoff with jitter, `Retry-After` honoured) cov
 
 - `client.watch_updates(only=None, wait_seconds=25, ack=True, stop=None)`: infinite generator over `get_updates`. A batch is acknowledged with `ack_updates` once you have consumed all of it (at-least-once). Transient errors back off and continue.
 - `client.upload_and_send(conversation_id, path_or_bytes_or_fileobj, caption=..., filename=..., mime=...)`: `create_upload_url` + PUT + `send_file`. `send=False` stops after the upload and returns the ticket (use its `upload_id`).
+- `client.analyze_voice(...)` and the learning helpers (see "Teaching a language").
 - `client.call_tool(name, args)` for any tool, `client.list_tools()`, `client.list_prompts()`, `client.get_prompt(name, arguments)`, `client.initialize()`.
 - Results are `ToolResult(text, structured, content, is_error)`; `.data` is the structured content (or the parsed text).
 

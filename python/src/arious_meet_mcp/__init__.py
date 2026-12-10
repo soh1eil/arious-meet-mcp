@@ -32,10 +32,34 @@ from .errors import (
     ToolError,
     TransportError,
 )
+from .learning import (
+    AccentMarker,
+    AccentResult,
+    AccentSpread,
+    CallRecord,
+    CallTurn,
+    CorrectionResult,
+    FluencyResult,
+    PronunciationResult,
+    RecordingQuality,
+    VoiceAnalysis,
+    WordAssessment,
+)
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 __all__ = [
+    "AccentMarker",
+    "AccentResult",
+    "AccentSpread",
+    "CallRecord",
+    "CallTurn",
+    "CorrectionResult",
+    "FluencyResult",
+    "PronunciationResult",
+    "RecordingQuality",
+    "VoiceAnalysis",
+    "WordAssessment",
     "DEFAULT_URL",
     "AriousError",
     "AsyncClient",

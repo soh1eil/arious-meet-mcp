@@ -15,7 +15,14 @@ from ._types import ToolResult
 DEFAULT_URL = "https://api.ariousmeet.com/v1/mcp"
 PROTOCOL_VERSION = "2025-06-18"
 SDK_NAME = "arious-meet-mcp-python"
-SDK_VERSION = "0.3.0"
+SDK_VERSION = "0.4.0"
+
+
+# Tools that analyse a recording. The server gives them up to about three minutes,
+# so they get ``analysis_timeout`` (at least 180 s by default) instead of ``timeout``.
+ANALYSIS_TOOLS = frozenset(
+    {"assess_accent", "assess_pronunciation", "assess_fluency", "transcribe_voice"}
+)
 
 
 @dataclass
@@ -24,6 +31,9 @@ class Config:
     url: str = DEFAULT_URL
     model_name: str | None = None
     timeout: float = 60.0
+    # Per-request timeout for the analysis tools (ANALYSIS_TOOLS): they listen to
+    # audio with several model passes and can take well over a minute.
+    analysis_timeout: float = 180.0
     max_retries: int = 3
     backoff: float = 0.5
     max_backoff: float = 20.0
@@ -96,6 +106,13 @@ def delay_for(cfg: Config, attempt: int, retry_after: float | None) -> float:
         return min(retry_after, 60.0)
     base = min(cfg.backoff * float(2**attempt), cfg.max_backoff)
     return base * (0.5 + random.random() / 2)
+
+
+def timeout_for(cfg: Config, name: str) -> float:
+    """Request timeout for one tool: analysis tools never get less than ``analysis_timeout``."""
+    if name in ANALYSIS_TOOLS:
+        return max(cfg.timeout, cfg.analysis_timeout)
+    return cfg.timeout
 
 
 def can_retry_call(name: str, args: dict[str, Any], status: int | None) -> bool:
