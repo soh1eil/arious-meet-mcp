@@ -5,6 +5,12 @@
 - Language-learning helpers (hand-written, no catalogue change): typed results `AccentResult` (median, spread with IQR, per-marker votes and `contested`, `uncertain` with `uncertain_range`, `recording_quality`, pitch picture bytes), `PronunciationResult`, `FluencyResult`, `CorrectionResult`, `CallRecord`, `VoiceAnalysis`; and the methods `analyze_voice`, `assess_accent_typed`, `assess_pronunciation_typed`, `assess_fluency_typed`, `transcribe_voice_text`, `send_correction_typed` (written message, voice message or call turn), `make_deck`, `add_words_typed`, `start_practice_call`, `get_call_typed` on `Client` and `AsyncClient`.
 - `analyze_voice(conversation_id, message_id, reference_text=None, target_accent="en-GB")` runs the analysis tools in parallel and returns transcript, fluency, pronunciation, accent median and spread, recording quality, pitch image and error counts; a failed part does not lose the others.
 - New `analysis_timeout` (default 180 s) for `assess_accent`, `assess_pronunciation`, `assess_fluency` and `transcribe_voice`; never shorter than `timeout`.
+- Accent check: `accent_check(conversation_id, message_id)` (`assess_accent` with `passage: "stella"`: the learner reads the fixed paragraph). `AccentResult.passage` (`PassageBlock`) holds `recording_quality`, `intelligibility` (`Intelligibility`), `alignment` (`Alignment`) and per-marker `coverage` (`MarkerCoverage`); these are information only and never change the score. `analyze_voice(..., passage=True)` runs its accent part this way; `VoiceAnalysis.warnings` reports a recording that did not fit the paragraph and low intelligibility. `recording_quality` is read from the passage block.
+- `AccentSpread.passes_ok`; markers carry `vote`, `votes`, `agreement`, `median_status`, `contested`.
+- `assess_pronunciation_typed` and `analyze_voice` refuse a target over 2000 words / 14000 characters before any call (`MAX_TARGET_WORDS`, `MAX_TARGET_CHARS`).
+- `send_correction_typed`: a voice message (`conversation_id` + `reply_to_id`) or a call turn (`call_id` + `turn_index`); `add_to_deck=False` opts out of the flashcard; `CorrectionResult.deck_card` / `card_filed` say what was filed.
+- `list_voices_typed()` (`VoiceCatalog`, `Voice`) and `speak(...)` (`send_voice` with `voice`, `lang` such as `en-GB`, `style`, `speed`, `word_by_word`).
+- Practice calls: documented end rule (learner, clock, or finished question list near the end) and `ESCALATION_WINDOW_S = 25` for `answer_call_escalation`.
 - Example `examples/language_tutor.py`; README section "Teaching a language".
 
 ## 0.3.0

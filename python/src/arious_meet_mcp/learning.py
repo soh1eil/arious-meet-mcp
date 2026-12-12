@@ -13,8 +13,13 @@ Reading the numbers (see also ``get_handbook(section="teaching")`` on the server
   several independent passes and ``spread`` says how far apart they were.
 * ``uncertain`` means the passes disagreed too much (or too few worked). There is then no
   ``accent_similarity``; quote ``uncertain_range`` and ask for a better recording.
-* ``recording_quality`` (where the server sends it) describes the recording: read it
-  before the score, and pass ``tips`` on to the learner.
+* ``recording_quality`` describes the recording: read it before the score, and pass
+  ``tips`` on to the learner. The server sends it in Accent check mode (see
+  :meth:`Client.accent_check`), inside ``AccentResult.passage``; it, ``intelligibility``,
+  ``alignment`` and ``coverage`` are information only and never change the score.
+* A practice call ends when the learner hangs up, when the clock runs out, or when the
+  question list is done and time is nearly over; the voice no longer hangs up just because it
+  feels the goal is met. Answer a call escalation within ``ESCALATION_WINDOW_S`` seconds.
 """
 
 from __future__ import annotations
@@ -25,6 +30,15 @@ from typing import Any
 
 from ._generated import TOOL_META
 from ._types import ToolResult
+
+#: ``assess_pronunciation`` takes a target of up to this many words / characters.
+MAX_TARGET_WORDS = 2000
+MAX_TARGET_CHARS = 14000
+#: ``answer_call_escalation`` must be called within about this many seconds; later the call
+#: has moved on with a fallback answer and yours is a no-op.
+ESCALATION_WINDOW_S = 25
+#: The fixed diagnostic paragraph the server uses in Accent check mode.
+PASSAGE_STELLA = "stella"
 
 # Retry and signing behaviour for tools the generated catalogue snapshot predates.
 # The assessments only read; the writers are not idempotent (no automatic retry after a
@@ -37,6 +51,10 @@ for _name in ("assess_accent", "assess_pronunciation", "assess_fluency"):
 TOOL_META.setdefault(
     "send_correction",
     {"read_only": False, "idempotent": False, "client_message_id": False, "model_name": True},
+)
+TOOL_META.setdefault(
+    "list_voices",
+    {"read_only": True, "idempotent": True, "client_message_id": False, "model_name": False},
 )
 for _name in ("create_deck", "add_cards", "add_words"):
     TOOL_META.setdefault(
@@ -68,7 +86,8 @@ def _opt_int(raw: Any) -> int | None:
 class AccentSpread:
     """How far apart the independent passes over one recording landed (the confidence band)."""
 
-    passes: int = 0
+    passes: int = 0  # same number as passes_ok
+    passes_ok: int = 0  # passes that produced a usable answer
     passes_requested: int = 0
     scores: list[int] = field(default_factory=list)
     min: int | None = None
@@ -86,7 +105,8 @@ class AccentSpread:
         if not d:
             return None
         return cls(
-            passes=int(d.get("passes") or 0),
+            passes=int(d.get("passes") or d.get("passes_ok") or 0),
+            passes_ok=int(d.get("passes_ok") or d.get("passes") or 0),
             passes_requested=int(d.get("passes_requested") or 0),
             scores=[int(x) for x in _list(d.get("scores")) if isinstance(x, (int, float))],
             min=_opt_int(d.get("min")),
@@ -184,6 +204,121 @@ class RecordingQuality:
 
 
 @dataclass
+class Intelligibility:
+    """How much of the expected speech is there (signal measurement, information only)."""
+
+    score: int | None = None  # 0-100
+    level: str = ""  # ok | low
+    flagged_words: list[str] = field(default_factory=list)  # look clipped or deleted
+    asr_match: float | None = None
+    alignment_confidence: float | None = None
+    reasons: list[str] = field(default_factory=list)
+    tips: list[str] = field(default_factory=list)
+
+    @classmethod
+    def from_wire(cls, raw: Any) -> Intelligibility | None:
+        d = _dict(raw)
+        if not d:
+            return None
+        return cls(
+            score=_opt_int(d.get("score")),
+            level=str(d.get("level") or ""),
+            flagged_words=[str(w) for w in _list(d.get("flagged_words"))],
+            asr_match=_opt_float(d.get("asr_match")),
+            alignment_confidence=_opt_float(d.get("alignment_confidence")),
+            reasons=[str(w) for w in _list(d.get("reasons"))],
+            tips=[str(w) for w in _list(d.get("tips"))],
+        )
+
+
+@dataclass
+class Alignment:
+    """How well the recording fitted the paragraph. ``aligned`` False means the
+    measurements next to the score are not worth reading (``reason`` says why)."""
+
+    aligned: bool = False
+    cost: float | None = None
+    decoy_ratio: float | None = None  # near 1: fits the text no better than backwards speech
+    reason: str = ""
+
+    @classmethod
+    def from_wire(cls, raw: Any) -> Alignment | None:
+        d = _dict(raw)
+        if not d:
+            return None
+        return cls(
+            aligned=bool(d.get("aligned")),
+            cost=_opt_float(d.get("cost")),
+            decoy_ratio=_opt_float(d.get("decoy_ratio")),
+            reason=str(d.get("reason") or ""),
+        )
+
+
+@dataclass
+class MarkerCoverage:
+    """How many usable tokens a marker had in the passage and whether that is enough."""
+
+    marker: str = ""
+    words_tested: int = 0
+    usable_tokens: int = 0
+    min_tokens: int = 0
+    sufficient: bool = False
+
+    @classmethod
+    def from_wire(cls, raw: dict[str, Any]) -> MarkerCoverage:
+        return cls(
+            marker=str(raw.get("marker", "")),
+            words_tested=int(raw.get("words_tested") or 0),
+            usable_tokens=int(raw.get("usable_tokens") or 0),
+            min_tokens=int(raw.get("min_tokens") or 0),
+            sufficient=bool(raw.get("sufficient")),
+        )
+
+
+@dataclass
+class PassageBlock:
+    """The ``passage`` block of an Accent check result. Information only: nothing here changes
+    the score. ``measurements`` False (with ``note``) means the signal measurements could not
+    run or the recording could not be aligned; the score is still valid."""
+
+    id: str = ""
+    text: str = ""
+    markers: list[dict[str, Any]] = field(default_factory=list)  # {id, expected_words}
+    measurements: bool = False
+    note: str = ""
+    information_only: str = ""
+    recording_quality: RecordingQuality | None = None
+    intelligibility: Intelligibility | None = None
+    alignment: Alignment | None = None
+    coverage: list[MarkerCoverage] = field(default_factory=list)
+
+    @classmethod
+    def from_wire(cls, raw: Any) -> PassageBlock | None:
+        d = _dict(raw)
+        if not d:
+            return None
+        return cls(
+            id=str(d.get("id", "")),
+            text=str(d.get("text", "")),
+            markers=[m for m in _list(d.get("markers")) if isinstance(m, dict)],
+            measurements=bool(d.get("measurements")),
+            note=str(d.get("note") or ""),
+            information_only=str(d.get("information_only") or ""),
+            recording_quality=RecordingQuality.from_wire(d.get("recording_quality")),
+            intelligibility=Intelligibility.from_wire(d.get("intelligibility")),
+            alignment=Alignment.from_wire(d.get("alignment")),
+            coverage=[
+                MarkerCoverage.from_wire(c) for c in _list(d.get("coverage")) if isinstance(c, dict)
+            ],
+        )
+
+    @property
+    def sufficient_markers(self) -> list[str]:
+        """Marker ids with enough usable tokens to be read."""
+        return [c.marker for c in self.coverage if c.sufficient]
+
+
+@dataclass
 class AccentResult:
     """Typed view of an ``assess_accent`` result (structured content under ``accent``)."""
 
@@ -201,6 +336,7 @@ class AccentResult:
     pitch_image: dict[str, Any] | None = None  # metadata; the bytes are pitch_png
     pitch_png: bytes | None = None
     recording_quality: RecordingQuality | None = None
+    passage: PassageBlock | None = None  # Accent check mode only
     limits: str = ""
     attachment_id: str = ""
 
@@ -235,7 +371,10 @@ class AccentResult:
                 except ValueError:
                     png = None
                 break
+        passage = PassageBlock.from_wire(d.get("passage"))
         rq = RecordingQuality.from_wire(d.get("recording_quality"))
+        if rq is None and passage is not None:
+            rq = passage.recording_quality
         if rq is None:
             rq = RecordingQuality.from_wire(_dict(d.get("prosody")).get("recording_quality"))
         score = d.get("accent_similarity")
@@ -256,6 +395,7 @@ class AccentResult:
             pitch_image=_dict(d.get("pitch_image")) or None,
             pitch_png=png,
             recording_quality=rq,
+            passage=passage,
             limits=str(d.get("limits", "")),
             attachment_id=str(data.get("attachment_id", "")),
         )
@@ -395,6 +535,13 @@ class CorrectionResult:
     conversation_id: str = ""
     changes: int | None = None
     correction: dict[str, Any] | None = None
+    #: ``{filed, action, deck_id, card_id}`` (or ``{filed: False, reason}``): the flashcard the
+    #: server filed in the learner's "My mistakes" deck. None if the server sent no such field.
+    deck_card: dict[str, Any] | None = None
+
+    @property
+    def card_filed(self) -> bool:
+        return bool(self.deck_card and self.deck_card.get("filed"))
 
     @classmethod
     def from_result(cls, result: ToolResult) -> CorrectionResult:
@@ -404,6 +551,53 @@ class CorrectionResult:
             conversation_id=str(d.get("conversation_id", "")),
             changes=_opt_int(d.get("changes")),
             correction=_dict(d.get("correction")) or None,
+            deck_card=_dict(d.get("deck_card")) or None,
+        )
+
+
+@dataclass
+class Voice:
+    """One voice ``send_voice`` can speak with. A voice has no fixed accent: the accent comes
+    from ``lang`` (``"en-GB"``)."""
+
+    voice: str = ""
+    gender: str = ""
+    character: str = ""
+    age: str = ""
+    british_pick: bool = False
+    timbre: str = ""
+
+    @classmethod
+    def from_wire(cls, raw: dict[str, Any]) -> Voice:
+        return cls(
+            voice=str(raw.get("voice", "")),
+            gender=str(raw.get("gender", "")),
+            character=str(raw.get("character", "")),
+            age=str(raw.get("age", "")),
+            british_pick=bool(raw.get("british_pick")),
+            timbre=str(raw.get("timbre") or ""),
+        )
+
+
+@dataclass
+class VoiceCatalog:
+    """Result of ``list_voices``."""
+
+    voices: list[Voice] = field(default_factory=list)
+    british: list[Voice] = field(default_factory=list)
+    default_voice: str = ""
+    british_lang: str = "en-GB"
+    note: str = ""
+
+    @classmethod
+    def from_result(cls, result: ToolResult) -> VoiceCatalog:
+        d = result.structured or {}
+        return cls(
+            voices=[Voice.from_wire(v) for v in _list(d.get("voices")) if isinstance(v, dict)],
+            british=[Voice.from_wire(v) for v in _list(d.get("british")) if isinstance(v, dict)],
+            default_voice=str(d.get("default_voice", "")),
+            british_lang=str(d.get("british_lang") or "en-GB"),
+            note=str(d.get("note", "")),
         )
 
 
@@ -519,6 +713,16 @@ class VoiceAnalysis:
         return self.accent.pitch_png if self.accent else None
 
     @property
+    def passage(self) -> PassageBlock | None:
+        """The Accent check block (information only), when ``analyze_voice(passage=True)``."""
+        return self.accent.passage if self.accent else None
+
+    @property
+    def accent_passes_ok(self) -> int | None:
+        s = self.accent.spread if self.accent else None
+        return s.passes_ok if s else None
+
+    @property
     def possibly_truncated(self) -> bool | None:
         """True when the stored attachment length and the measured speech length disagree
         enough that the file may have been cut short; None when either is unknown."""
@@ -578,6 +782,17 @@ class VoiceAnalysis:
             if rq.is_poor:
                 out.append("poor recording quality: the score is weaker than usual")
             out.extend(rq.tips)
+        p = self.passage
+        if p is not None:
+            if p.note:
+                out.append("accent check measurements: " + p.note)
+            if p.alignment is not None and not p.alignment.aligned:
+                out.append(
+                    "the recording did not fit the paragraph (%s): ask for it to be read in full"
+                    % (p.alignment.reason or "not aligned")
+                )
+            if p.intelligibility is not None and p.intelligibility.level == "low":
+                out.append("low intelligibility: " + "; ".join(p.intelligibility.tips[:2]))
         if self.accent_uncertain:
             out.append("the accent could not be scored reliably: report the range, not one number")
         return out
@@ -609,6 +824,21 @@ def check_target_accent(target_accent: str) -> str:
 
         raise ConfigError('target_accent must be "en-GB" or "en-US"')
     return target_accent
+
+
+def check_target_text(target_text: str) -> str:
+    """``assess_pronunciation`` takes up to 2000 words / 14000 characters; refuse more before
+    spending a call."""
+    from .errors import ConfigError
+
+    if not target_text.strip():
+        raise ConfigError("target_text is empty")
+    if len(target_text) > MAX_TARGET_CHARS or len(target_text.split()) > MAX_TARGET_WORDS:
+        raise ConfigError(
+            "target_text is too long: at most %d words / %d characters"
+            % (MAX_TARGET_WORDS, MAX_TARGET_CHARS)
+        )
+    return target_text
 
 
 def voice_args(
@@ -646,6 +876,7 @@ def analysis_jobs(
     target_accent: str,
     spoken: str,
     include_pitch_image: bool,
+    passage: bool = False,
 ) -> dict[str, tuple[str, dict[str, Any]]]:
     """The assessment calls ``analyze_voice`` runs in parallel, keyed by result part."""
     base = {"conversation_id": conversation_id, "message_id": message_id}
@@ -656,12 +887,14 @@ def analysis_jobs(
             {
                 **base,
                 "target_accent": target_accent,
-                "reference_text": reference_text,
+                "reference_text": None if passage else reference_text,
+                "passage": PASSAGE_STELLA if passage else None,
                 "include_pitch_image": include_pitch_image or None,
             },
         ),
     }
     if reference_text:
+        check_target_text(reference_text)
         jobs["pronunciation"] = (
             "assess_pronunciation",
             {**base, "target_text": reference_text, "lang": spoken},
@@ -710,14 +943,52 @@ def _accent_args(
     target_accent: str,
     reference_text: str | None,
     include_pitch_image: bool,
+    passage: bool = False,
 ) -> dict[str, Any]:
     args = voice_args(conversation_id, message_id, attachment_id)
     args.update(
         target_accent=check_target_accent(target_accent),
-        reference_text=reference_text,
+        reference_text=None if passage else reference_text,
+        passage=PASSAGE_STELLA if passage else None,
         include_pitch_image=include_pitch_image or None,
     )
     return args
+
+
+def _speak_args(
+    conversation_id: str,
+    text: str,
+    voice: str | None,
+    lang: str | None,
+    style: str | None,
+    speed: float | None,
+    word_by_word: bool,
+    reply_to_id: str | None,
+    caption: str | None,
+    topic_id: str | None,
+    silent: bool | None,
+    client_message_id: str | None,
+    model_name: str | None,
+) -> dict[str, Any]:
+    from .errors import ConfigError
+
+    if speed is not None and not 0.5 <= speed <= 1.5:
+        raise ConfigError("speed must be between 0.5 and 1.5")
+    return {
+        "conversation_id": conversation_id,
+        "text": text,
+        "voice": voice,
+        "lang": lang,
+        "style": style,
+        "speed": speed,
+        "mode": "word_by_word" if word_by_word else None,
+        "reply_to_id": reply_to_id,
+        "caption": caption,
+        "topic_id": topic_id,
+        "silent": silent,
+        "client_message_id": client_message_id,
+        "model_name": model_name,
+    }
 
 
 def _correction_args(
@@ -728,6 +999,7 @@ def _correction_args(
     corrected_text: str,
     notes: list[dict[str, Any]] | None,
     model_name: str | None,
+    add_to_deck: bool | None = None,
 ) -> dict[str, Any]:
     from .errors import ConfigError
 
@@ -746,6 +1018,7 @@ def _correction_args(
         "turn_index": turn_index,
         "corrected_text": corrected_text,
         "notes": notes,
+        "add_to_deck": add_to_deck,
         "model_name": model_name,
     }
 
@@ -765,9 +1038,11 @@ class LearningMixin:
         target_accent: str = DEFAULT_TARGET_ACCENT,
         reference_text: str | None = None,
         include_pitch_image: bool = False,
+        passage: bool = False,
     ) -> AccentResult:
         """``assess_accent``: median score and spread, marker votes, ``uncertain``,
-        ``recording_quality`` where sent, and the pitch picture when asked for."""
+        the pitch picture when asked for. ``passage=True`` is Accent check mode (see
+        :meth:`accent_check`); it takes no ``reference_text``."""
         res = self.call_tool(
             "assess_accent",
             _accent_args(
@@ -777,6 +1052,7 @@ class LearningMixin:
                 target_accent,
                 reference_text,
                 include_pitch_image,
+                passage,
             ),
         )
         return AccentResult.from_result(res)
@@ -790,10 +1066,10 @@ class LearningMixin:
         message_id: str | None = None,
         attachment_id: str | None = None,
     ) -> PronunciationResult:
-        """``assess_pronunciation``: give the WHOLE text the learner read (long targets are
-        aligned in full; a cut makes later words count as extra)."""
+        """``assess_pronunciation``: give the WHOLE text the learner read (up to 2000 words /
+        14000 characters, aligned in full; a cut makes later words count as extra)."""
         args = voice_args(conversation_id, message_id, attachment_id)
-        args.update(target_text=target_text, lang=lang)
+        args.update(target_text=check_target_text(target_text), lang=lang)
         return PronunciationResult.from_result(self.call_tool("assess_pronunciation", args))
 
     def assess_fluency_typed(
@@ -835,17 +1111,91 @@ class LearningMixin:
         turn_index: int | None = None,
         notes: list[dict[str, Any]] | None = None,
         model_name: str | None = None,
+        add_to_deck: bool | None = None,
     ) -> CorrectionResult:
         """``send_correction`` as track changes. Targets (exactly one): a written message
         (``conversation_id`` + ``reply_to_id``), a voice message (the same, with the voice
         message as ``reply_to_id``) or one human turn of a call you placed (``call_id`` +
         ``turn_index``, the ``index`` in :class:`CallRecord`). The server reads the original
         itself; send the WHOLE corrected text. The last two targets need a server that has
-        them; an older one refuses with a ToolError."""
+        them; an older one refuses with a ToolError. Every correction also files a flashcard in the
+        learner's "My mistakes" deck; ``add_to_deck=False`` opts out and the result's
+        ``deck_card`` says what happened."""
         args = _correction_args(
-            conversation_id, reply_to_id, call_id, turn_index, corrected_text, notes, model_name
+            conversation_id,
+            reply_to_id,
+            call_id,
+            turn_index,
+            corrected_text,
+            notes,
+            model_name,
+            add_to_deck,
         )
         return CorrectionResult.from_result(self.call_tool("send_correction", args))
+
+    def accent_check(
+        self,
+        conversation_id: str,
+        message_id: str,
+        *,
+        target_accent: str = DEFAULT_TARGET_ACCENT,
+        include_pitch_image: bool = False,
+    ) -> AccentResult:
+        """Accent check: the learner read the fixed diagnostic paragraph once, in full and in
+        order (its text is in the ``assess_accent`` tool description). The score is the usual
+        median of the model passes; ``result.passage`` adds ``recording_quality``,
+        ``intelligibility``, ``alignment`` and per-marker ``coverage``, which are information
+        only and never change the score."""
+        return self.assess_accent_typed(
+            conversation_id,
+            message_id=message_id,
+            target_accent=target_accent,
+            include_pitch_image=include_pitch_image,
+            passage=True,
+        )
+
+    def list_voices_typed(self) -> VoiceCatalog:
+        """``list_voices``: the voices ``send_voice`` can speak with and a British-English set."""
+        return VoiceCatalog.from_result(self.call_tool("list_voices", {}))
+
+    def speak(
+        self,
+        conversation_id: str,
+        text: str,
+        *,
+        voice: str | None = None,
+        lang: str | None = None,
+        style: str | None = None,
+        speed: float | None = None,
+        word_by_word: bool = False,
+        reply_to_id: str | None = None,
+        caption: str | None = None,
+        topic_id: str | None = None,
+        silent: bool | None = None,
+        client_message_id: str | None = None,
+        model_name: str | None = None,
+    ) -> ToolResult:
+        """``send_voice`` with every option the server takes. A voice has no fixed accent: for
+        British English pass ``lang="en-GB"`` with one of ``list_voices_typed().british``.
+        ``speed`` is 0.5 to 1.5; ``word_by_word`` leaves silence after each word for repeating."""
+        return self.call_tool(
+            "send_voice",
+            _speak_args(
+                conversation_id,
+                text,
+                voice,
+                lang,
+                style,
+                speed,
+                word_by_word,
+                reply_to_id,
+                caption,
+                topic_id,
+                silent,
+                client_message_id,
+                model_name,
+            ),
+        )
 
     def make_deck(
         self,
@@ -913,7 +1263,11 @@ class LearningMixin:
     ) -> str:
         """Place a spoken practice call (``call`` with ``mode="practice"``) and return the
         call id. ``topic`` is the situation to talk about, ``level`` the learner's level and
-        interests; ``correction`` is ``"live"`` or ``"end"``. Then poll :meth:`get_call_typed`."""
+        interests; ``correction`` is ``"live"`` or ``"end"``. Then poll :meth:`get_call_typed`.
+        The call ends when the learner hangs up, when the clock runs out, or when the question
+        list is done and time is nearly over; the voice does not hang up on its own because it
+        feels the goal is met, so an early end means the list was finished or someone dropped.
+        If the voice escalates a question to you, answer within ``ESCALATION_WINDOW_S`` seconds."""
         brief: dict[str, Any] = {"goal": topic, "context": level, "questions": questions}
         res = self.call_tool(
             "call",
@@ -945,6 +1299,7 @@ class LearningMixin:
         lang: str | None = None,
         include_pitch_image: bool = True,
         with_transcript: bool = True,
+        passage: bool = False,
         max_workers: int = 4,
     ) -> VoiceAnalysis:
         """Run the analysis tools for one voice message IN PARALLEL and return one object.
@@ -952,6 +1307,9 @@ class LearningMixin:
         Runs ``transcribe_voice`` (set ``with_transcript=False`` to skip it; the accent
         result still carries ``heard_text``), ``assess_fluency``, ``assess_accent`` (with
         the pitch picture) and ``assess_pronunciation`` when ``reference_text`` is given.
+        ``passage=True`` runs the accent part as an Accent check (the learner read the fixed
+        paragraph; see :meth:`accent_check`): ``reference_text`` is then only for the
+        pronunciation part, and ``result.passage`` carries the information-only measurements.
         Before them one cheap lookup finds the recording's attachment id and stored length
         (``get_message``, which marks the message read; pass ``attachment_id`` to use
         ``get_attachment`` instead). A part that fails is left ``None`` and its reason goes
@@ -963,7 +1321,13 @@ class LearningMixin:
         check_target_accent(target_accent)
         spoken = lang or target_lang(target_accent)
         jobs = analysis_jobs(
-            conversation_id, message_id, reference_text, target_accent, spoken, include_pitch_image
+            conversation_id,
+            message_id,
+            reference_text,
+            target_accent,
+            spoken,
+            include_pitch_image,
+            passage,
         )
         parts: dict[str, ToolResult] = {}
         errs: dict[str, str] = {}
@@ -1015,6 +1379,7 @@ class AsyncLearningMixin:
         target_accent: str = DEFAULT_TARGET_ACCENT,
         reference_text: str | None = None,
         include_pitch_image: bool = False,
+        passage: bool = False,
     ) -> AccentResult:
         res = await self.call_tool(
             "assess_accent",
@@ -1025,6 +1390,7 @@ class AsyncLearningMixin:
                 target_accent,
                 reference_text,
                 include_pitch_image,
+                passage,
             ),
         )
         return AccentResult.from_result(res)
@@ -1039,7 +1405,7 @@ class AsyncLearningMixin:
         attachment_id: str | None = None,
     ) -> PronunciationResult:
         args = voice_args(conversation_id, message_id, attachment_id)
-        args.update(target_text=target_text, lang=lang)
+        args.update(target_text=check_target_text(target_text), lang=lang)
         return PronunciationResult.from_result(await self.call_tool("assess_pronunciation", args))
 
     async def assess_fluency_typed(
@@ -1078,11 +1444,83 @@ class AsyncLearningMixin:
         turn_index: int | None = None,
         notes: list[dict[str, Any]] | None = None,
         model_name: str | None = None,
+        add_to_deck: bool | None = None,
     ) -> CorrectionResult:
         args = _correction_args(
-            conversation_id, reply_to_id, call_id, turn_index, corrected_text, notes, model_name
+            conversation_id,
+            reply_to_id,
+            call_id,
+            turn_index,
+            corrected_text,
+            notes,
+            model_name,
+            add_to_deck,
         )
         return CorrectionResult.from_result(await self.call_tool("send_correction", args))
+
+    async def accent_check(
+        self,
+        conversation_id: str,
+        message_id: str,
+        *,
+        target_accent: str = DEFAULT_TARGET_ACCENT,
+        include_pitch_image: bool = False,
+    ) -> AccentResult:
+        """Accent check: the learner read the fixed diagnostic paragraph once, in full and in
+        order (its text is in the ``assess_accent`` tool description). The score is the usual
+        median of the model passes; ``result.passage`` adds ``recording_quality``,
+        ``intelligibility``, ``alignment`` and per-marker ``coverage``, which are information
+        only and never change the score."""
+        return await self.assess_accent_typed(
+            conversation_id,
+            message_id=message_id,
+            target_accent=target_accent,
+            include_pitch_image=include_pitch_image,
+            passage=True,
+        )
+
+    async def list_voices_typed(self) -> VoiceCatalog:
+        """``list_voices``: the voices ``send_voice`` can speak with and a British-English set."""
+        return VoiceCatalog.from_result(await self.call_tool("list_voices", {}))
+
+    async def speak(
+        self,
+        conversation_id: str,
+        text: str,
+        *,
+        voice: str | None = None,
+        lang: str | None = None,
+        style: str | None = None,
+        speed: float | None = None,
+        word_by_word: bool = False,
+        reply_to_id: str | None = None,
+        caption: str | None = None,
+        topic_id: str | None = None,
+        silent: bool | None = None,
+        client_message_id: str | None = None,
+        model_name: str | None = None,
+    ) -> ToolResult:
+        """``send_voice`` with every option the server takes. A voice has no fixed accent: for
+        British English pass ``lang="en-GB"`` with one of ``list_voices_typed().british``.
+        ``speed`` is 0.5 to 1.5; ``word_by_word`` leaves silence after each word for repeating."""
+        return await self.call_tool(
+            "send_voice",
+            _speak_args(
+                conversation_id,
+                text,
+                voice,
+                lang,
+                style,
+                speed,
+                word_by_word,
+                reply_to_id,
+                caption,
+                topic_id,
+                silent,
+                client_message_id,
+                model_name,
+            ),
+        )
 
     async def make_deck(
         self,
@@ -1176,6 +1614,7 @@ class AsyncLearningMixin:
         lang: str | None = None,
         include_pitch_image: bool = True,
         with_transcript: bool = True,
+        passage: bool = False,
     ) -> VoiceAnalysis:
         """Async :meth:`LearningMixin.analyze_voice`: the tools run concurrently."""
         import asyncio
@@ -1183,7 +1622,13 @@ class AsyncLearningMixin:
         check_target_accent(target_accent)
         spoken = lang or target_lang(target_accent)
         jobs = analysis_jobs(
-            conversation_id, message_id, reference_text, target_accent, spoken, include_pitch_image
+            conversation_id,
+            message_id,
+            reference_text,
+            target_accent,
+            spoken,
+            include_pitch_image,
+            passage,
         )
         parts: dict[str, ToolResult] = {}
         errs: dict[str, str] = {}

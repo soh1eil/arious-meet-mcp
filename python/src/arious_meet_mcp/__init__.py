@@ -33,22 +33,40 @@ from .errors import (
     TransportError,
 )
 from .learning import (
+    ESCALATION_WINDOW_S,
+    MAX_TARGET_CHARS,
+    MAX_TARGET_WORDS,
     AccentMarker,
     AccentResult,
     AccentSpread,
+    Alignment,
     CallRecord,
     CallTurn,
     CorrectionResult,
     FluencyResult,
+    Intelligibility,
+    MarkerCoverage,
+    PassageBlock,
     PronunciationResult,
     RecordingQuality,
+    Voice,
     VoiceAnalysis,
+    VoiceCatalog,
     WordAssessment,
 )
 
 __version__ = "0.4.0"
 
 __all__ = [
+    "ESCALATION_WINDOW_S",
+    "MAX_TARGET_CHARS",
+    "MAX_TARGET_WORDS",
+    "Alignment",
+    "Intelligibility",
+    "MarkerCoverage",
+    "PassageBlock",
+    "Voice",
+    "VoiceCatalog",
     "AccentMarker",
     "AccentResult",
     "AccentSpread",

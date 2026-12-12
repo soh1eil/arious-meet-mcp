@@ -93,21 +93,26 @@ from arious_meet_mcp import Client
 client = Client(model_name="Claude Sonnet 5")
 
 # One call: transcript, fluency, pronunciation (when you give the text), accent and the pitch picture, run in parallel.
-v = client.analyze_voice("CONVERSATION_ID", "MESSAGE_ID", "I can't ask her to start the car.", "en-GB")
+v = client.analyze_voice(
+    "CONVERSATION_ID", "MESSAGE_ID", "I can't ask her to start the car.", "en-GB"
+)
 
 if v.accent_uncertain:
     print("accent not scorable:", v.accent.uncertain_range)  # never quote one number
 else:
     print("accent", v.accent_median, "(middle half spans", v.accent_iqr, "points)")
-print(v.recording_quality and v.recording_quality.tips)  # tell the learner when the recording is poor
+print(
+    v.recording_quality and v.recording_quality.tips
+)  # tell the learner when the recording is poor
 print(v.warnings, v.error_rates, v.errors)
 open("pitch.png", "wb").write(v.pitch_png or b"")
 ```
 
 - `accent_median` is the median over several independent passes; `accent_iqr` is how far apart the middle half landed (a change smaller than that is noise). When the passes disagree the result is `uncertain`: there is no score, only `accent.uncertain_range`. `AccentResult.firm_markers` leaves out markers that were not heard or whose passes split (`contested`).
-- `recording_quality` (SNR, clipping, level, microphone distance, echo, frames kept, tips) is read where the server sends it, otherwise it is `None`. `warnings` collects what to tell the learner first, including a file that looks cut short (stored length vs measured length).
+- Accent check: `client.accent_check(conversation_id, message_id)` is for a learner who read the fixed diagnostic paragraph once, in full (`assess_accent` with `passage="stella"`; the paragraph is in the tool description). The score is the same median. `result.passage` adds `recording_quality` (SNR, clipping, level, microphone distance, echo, tips), `intelligibility`, `alignment` and per-marker `coverage`; these are information only and never change the score, and `passage.measurements` is False (with `note`) when they could not run. `analyze_voice(..., passage=True)` does the same inside the one-call analysis. `warnings` collects what to tell the learner first, including a file that looks cut short (stored length vs measured length).
+- Spread: `accent.spread` has `passes_ok`, `passes_requested`, `scores`, `min`, `max`, `median`, `q1`, `q3`, `iqr`, `uncertain`, `uncertain_reason`. Markers have `vote`, `votes`, `agreement`, `median_status` and `contested`.
 - Each part of `analyze_voice` is optional: a part that fails is `None` and its reason is in `errors`. It needs the recording's attachment id and stored length: it finds them with `get_message` (which marks the message read); pass `attachment_id=` to use `get_attachment` instead.
-- Single tools: `assess_accent_typed`, `assess_pronunciation_typed` (give the WHOLE text, long targets are aligned in full), `assess_fluency_typed`, `transcribe_voice_text` (a last resort for programs that cannot listen), `send_correction_typed` (a written message, a voice message, or one turn of a call with `call_id` + `turn_index`), `make_deck` (`create_deck` + `add_cards`), `add_words_typed`, `start_practice_call` and `get_call_typed` (check `status` and `human_turns`: a call that never connected has no transcript). All have async twins on `AsyncClient`.
+- Single tools: `assess_accent_typed`, `assess_pronunciation_typed` (give the WHOLE text, up to 2000 words / 14000 characters, aligned in full), `assess_fluency_typed`, `transcribe_voice_text` (a last resort for programs that cannot listen), `send_correction_typed` (a written message, a voice message, or one turn of a call with `call_id` + `turn_index`; each also files a flashcard in the learner's "My mistakes" deck, `add_to_deck=False` skips it, `deck_card` says what happened), `make_deck` (`create_deck` + `add_cards`), `add_words_typed`, `start_practice_call` and `get_call_typed` (check `status` and `human_turns`: a call that never connected has no transcript; a practice call ends when the learner hangs up, the clock runs out, or the question list is done and time is nearly over; answer `answer_call_escalation` within 25 seconds, `ESCALATION_WINDOW_S`), `list_voices_typed` and `speak` (`send_voice` with `voice` and `lang`: pass `lang="en-GB"` with one of `list_voices_typed().british` for a British accent). All have async twins on `AsyncClient`.
 - The analysis tools can take up to about three minutes, so they get their own request timeout: `Client(analysis_timeout=180.0)` by default (never shorter than `timeout`).
 
 A runnable version is in [`examples/language_tutor.py`](examples/language_tutor.py).

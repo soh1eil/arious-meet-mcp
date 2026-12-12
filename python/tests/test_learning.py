@@ -186,7 +186,26 @@ class Fake:
                 "conversation_id": "c1",
                 "changes": 2,
                 "correction": {"ops": []},
+                "deck_card": {"filed": True, "action": "added", "deck_id": "d9", "card_id": "k1"},
             },
+            "list_voices": {
+                "voices": [
+                    {"voice": "Kore", "gender": "female", "character": "firm", "age": "adult"},
+                    {
+                        "voice": "Puck",
+                        "gender": "male",
+                        "character": "upbeat",
+                        "age": "young",
+                        "british_pick": True,
+                        "timbre": "light",
+                    },
+                ],
+                "british": [{"voice": "Puck", "british_pick": True, "timbre": "light"}],
+                "default_voice": "Kore",
+                "british_lang": "en-GB",
+                "note": "n",
+            },
+            "send_voice": {"message_id": "v1"},
             "create_deck": {"deck_id": "d1", "title": "T"},
             "add_cards": {"deck_id": "d1", "added": 2, "deck_total": 2},
             "add_words": {"added": 1},
@@ -467,3 +486,118 @@ async def test_async_analyze_voice_and_helpers():
         assert deck["deck_total"] == 2
         assert (await c.get_call_typed("call1")).status == "ended"
     assert f.timeouts["assess_accent"] == 180.0
+
+
+def _passage_accent():
+    acc = json.loads(json.dumps(ACCENT))
+    a = acc["accent"]
+    del a["recording_quality"]
+    a["accent_similarity_spread"]["passes_ok"] = 5
+    a["passage"] = {
+        "id": "stella",
+        "text": "Please call Stella.",
+        "markers": [{"id": "trap_bath", "expected_words": [{"word": "ask", "index": 3}]}],
+        "measurements": True,
+        "information_only": "never changes the score",
+        "recording_quality": {
+            "snr_db": 12.0,
+            "mic_distance": "too_far",
+            "reliable": False,
+            "tips": ["closer"],
+        },
+        "intelligibility": {
+            "score": 55,
+            "level": "low",
+            "flagged_words": ["store"],
+            "alignment_confidence": 0.4,
+            "tips": ["speak in full"],
+        },
+        "alignment": {"aligned": False, "decoy_ratio": 0.95, "reason": "wrong text"},
+        "coverage": [
+            {
+                "marker": "trap_bath",
+                "words_tested": 2,
+                "usable_tokens": 2,
+                "min_tokens": 3,
+                "sufficient": False,
+            },
+            {
+                "marker": "goat",
+                "words_tested": 3,
+                "usable_tokens": 3,
+                "min_tokens": 3,
+                "sufficient": True,
+            },
+        ],
+    }
+    return acc
+
+
+def test_accent_check_sends_passage_and_parses_the_block():
+    f = Fake(accent=_passage_accent())
+    a = client(f).accent_check("c1", "m1")
+    name, args = f.calls[-1]
+    assert name == "assess_accent" and args["passage"] == "stella" and "reference_text" not in args
+    assert a.median == 52 and a.spread.passes_ok == 5 and a.spread.passes_requested == 5
+    p = a.passage
+    assert p.measurements and p.id == "stella" and p.intelligibility.level == "low"
+    assert p.alignment.aligned is False and p.alignment.decoy_ratio == 0.95
+    assert p.sufficient_markers == ["goat"]
+    assert a.recording_quality.mic_distance == "too_far" and a.recording_quality.is_poor
+
+
+def test_analyze_voice_in_passage_mode_uses_the_block_for_warnings():
+    f = Fake(accent=_passage_accent())
+    v = client(f).analyze_voice("c1", "m1", passage=True)
+    acc_args = dict(f.calls)["assess_accent"]
+    assert acc_args["passage"] == "stella" and "reference_text" not in acc_args
+    assert v.passage is v.accent.passage and v.accent_passes_ok == 5
+    assert v.recording_quality.tips == ["closer"]
+    text = " | ".join(v.warnings)
+    assert "did not fit the paragraph" in text and "low intelligibility" in text
+    assert "poor recording quality" in text
+
+
+def test_pronunciation_target_cap_is_checked_before_the_call():
+    f = Fake()
+    c = client(f)
+    with pytest.raises(ConfigError):
+        c.assess_pronunciation_typed("c1", "word " * 2001, "en-GB", message_id="m1")
+    with pytest.raises(ConfigError):
+        c.assess_pronunciation_typed("c1", "x" * 14001, "en-GB", message_id="m1")
+    c.assess_pronunciation_typed("c1", "word " * 2000, "en-GB", message_id="m1")
+    assert [n for n, _ in f.calls] == ["assess_pronunciation"]
+
+
+def test_send_correction_deck_card_and_opt_out():
+    f = Fake()
+    c = client(f)
+    r = c.send_correction_typed("a b", conversation_id="c1", reply_to_id="vm1", add_to_deck=False)
+    assert f.calls[-1][1]["add_to_deck"] is False
+    assert r.card_filed and r.deck_card["card_id"] == "k1"
+    c.send_correction_typed("a b", conversation_id="c1", reply_to_id="vm1")
+    assert "add_to_deck" not in f.calls[-1][1]
+
+
+def test_list_voices_and_speak():
+    f = Fake()
+    c = client(f)
+    cat = c.list_voices_typed()
+    assert cat.default_voice == "Kore" and [v.voice for v in cat.british] == ["Puck"]
+    assert cat.voices[1].british_pick and cat.voices[1].timbre == "light"
+    c.speak("c1", "Hello", voice="Puck", lang="en-GB", speed=0.8, word_by_word=True)
+    name, args = f.calls[-1]
+    assert name == "send_voice" and args["lang"] == "en-GB" and args["mode"] == "word_by_word"
+    assert args["model_name"] == "Test Model" and args["speed"] == 0.8
+    with pytest.raises(ConfigError):
+        c.speak("c1", "Hello", speed=2.0)
+
+
+async def test_async_accent_check_and_voices():
+    f = Fake(accent=_passage_accent())
+    async with aclient(f) as c:
+        a = await c.accent_check("c1", "m1")
+        assert a.passage is not None and a.passage.coverage[1].sufficient
+        assert (await c.list_voices_typed()).british[0].voice == "Puck"
+        await c.speak("c1", "Hi", voice="Puck", lang="en-GB")
+        assert f.calls[-1][1]["lang"] == "en-GB"
