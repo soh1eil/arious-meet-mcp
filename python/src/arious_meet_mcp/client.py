@@ -16,11 +16,12 @@ from . import _core as core
 from . import errors
 from ._generated import ToolsMixin
 from ._types import Prompt, PromptResult, ToolResult
+from .learning import LearningMixin
 
 Tool = dict[str, Any]
 
 
-class Client(ToolsMixin):
+class Client(LearningMixin, ToolsMixin):
     """Blocking MCP client for Arious Meet.
 
     >>> client = Client(token="...", model_name="Claude Sonnet 5")
@@ -34,6 +35,7 @@ class Client(ToolsMixin):
         url: str = core.DEFAULT_URL,
         model_name: str | None = None,
         timeout: float = 60.0,
+        analysis_timeout: float = 180.0,
         max_retries: int = 3,
         backoff: float = 0.5,
         raise_on_tool_error: bool = True,
@@ -44,6 +46,7 @@ class Client(ToolsMixin):
             url,
             model_name=model_name,
             timeout=timeout,
+            analysis_timeout=analysis_timeout,
             max_retries=max_retries,
             backoff=backoff,
             raise_on_tool_error=raise_on_tool_error,
@@ -77,7 +80,13 @@ class Client(ToolsMixin):
         self._cfg.model_name = value
 
     # -- transport ---------------------------------------------------------
-    def _post(self, payload: dict[str, Any], *, retry_ok: Callable[[int | None], bool]) -> Any:
+    def _post(
+        self,
+        payload: dict[str, Any],
+        *,
+        retry_ok: Callable[[int | None], bool],
+        timeout: float | None = None,
+    ) -> Any:
         """POST one JSON-RPC message with retries. Returns the parsed reply (or None for 202)."""
         cfg = self._cfg
         attempt = 0
@@ -89,7 +98,7 @@ class Client(ToolsMixin):
                     cfg.url,
                     json=payload,
                     headers=core.headers(cfg, self._session_id),
-                    timeout=cfg.timeout,
+                    timeout=timeout or cfg.timeout,
                 )
                 status = resp.status_code
                 retry_after = core.parse_retry_after(resp.headers.get("Retry-After"))
@@ -124,6 +133,7 @@ class Client(ToolsMixin):
         params: dict[str, Any] | None = None,
         *,
         retry_ok: Callable[[int | None], bool] = lambda s: True,
+        timeout: float | None = None,
     ) -> Any:
         with self._lock:
             self._next_id += 1
@@ -131,7 +141,7 @@ class Client(ToolsMixin):
         payload: dict[str, Any] = {"jsonrpc": "2.0", "id": rid, "method": method}
         if params is not None:
             payload["params"] = params
-        msg = self._post(payload, retry_ok=retry_ok)
+        msg = self._post(payload, retry_ok=retry_ok, timeout=timeout)
         return core.unwrap(msg) if msg is not None else None
 
     def initialize(self) -> dict[str, Any]:
@@ -189,6 +199,7 @@ class Client(ToolsMixin):
             "tools/call",
             {"name": name, "arguments": args},
             retry_ok=lambda s: core.can_retry_call(name, args, s),
+            timeout=core.timeout_for(self._cfg, name),
         )
         return core.finish_tool_result(self._cfg, result)
 
