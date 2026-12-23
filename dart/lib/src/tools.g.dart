@@ -22,8 +22,10 @@ const Map<String, ToolTraits> toolTraits = {
   'list_members': ToolTraits(safeToRepeat: true),
   'get_conversation': ToolTraits(safeToRepeat: true),
   'manage_conversation': ToolTraits(),
-  'send_message': ToolTraits(hasModelName: true, requiresModelName: true, hasClientMessageId: true),
-  'edit_message': ToolTraits(hasModelName: true, requiresModelName: true, safeToRepeat: true),
+  'send_message': ToolTraits(
+      hasModelName: true, requiresModelName: true, hasClientMessageId: true),
+  'edit_message': ToolTraits(
+      hasModelName: true, requiresModelName: true, safeToRepeat: true),
   'delete_message': ToolTraits(safeToRepeat: true),
   'react': ToolTraits(),
   'get_checklist': ToolTraits(safeToRepeat: true),
@@ -33,14 +35,17 @@ const Map<String, ToolTraits> toolTraits = {
   'get_reactions': ToolTraits(safeToRepeat: true),
   'upload_file': ToolTraits(),
   'create_upload_url': ToolTraits(),
-  'send_file': ToolTraits(hasModelName: true, requiresModelName: true, hasClientMessageId: true),
+  'send_file': ToolTraits(
+      hasModelName: true, requiresModelName: true, hasClientMessageId: true),
   'get_attachment': ToolTraits(safeToRepeat: true),
   'transcribe_voice': ToolTraits(safeToRepeat: true),
   'edit_image': ToolTraits(),
-  'send_album': ToolTraits(hasModelName: true, requiresModelName: true, hasClientMessageId: true),
+  'send_album': ToolTraits(
+      hasModelName: true, requiresModelName: true, hasClientMessageId: true),
   'search_gifs': ToolTraits(safeToRepeat: true),
   'send_gif': ToolTraits(hasModelName: true, requiresModelName: true),
-  'create_article': ToolTraits(hasModelName: true, requiresModelName: true, hasClientMessageId: true),
+  'create_article': ToolTraits(
+      hasModelName: true, requiresModelName: true, hasClientMessageId: true),
   'edit_article': ToolTraits(hasModelName: true, requiresModelName: true),
   'list_articles': ToolTraits(safeToRepeat: true),
   'get_article': ToolTraits(safeToRepeat: true),
@@ -65,7 +70,8 @@ const Map<String, ToolTraits> toolTraits = {
   'list_playlists': ToolTraits(safeToRepeat: true),
   'create_playlist': ToolTraits(),
   'add_to_playlist': ToolTraits(safeToRepeat: true),
-  'create_course': ToolTraits(hasModelName: true, requiresModelName: true, hasClientMessageId: true),
+  'create_course': ToolTraits(
+      hasModelName: true, requiresModelName: true, hasClientMessageId: true),
   'set_course_lessons': ToolTraits(safeToRepeat: true),
   'get_course_progress': ToolTraits(safeToRepeat: true),
   'board_get': ToolTraits(safeToRepeat: true),
@@ -75,11 +81,13 @@ const Map<String, ToolTraits> toolTraits = {
   'board_arrange': ToolTraits(safeToRepeat: true),
   'board_clear': ToolTraits(safeToRepeat: true),
   'validate_widget': ToolTraits(safeToRepeat: true),
-  'send_widget': ToolTraits(hasModelName: true, requiresModelName: true, hasClientMessageId: true),
+  'send_widget': ToolTraits(
+      hasModelName: true, requiresModelName: true, hasClientMessageId: true),
   'update_widget': ToolTraits(safeToRepeat: true),
   'reply_widget': ToolTraits(),
   'read_document': ToolTraits(safeToRepeat: true),
-  'send_document': ToolTraits(hasModelName: true, requiresModelName: true, hasClientMessageId: true),
+  'send_document': ToolTraits(
+      hasModelName: true, requiresModelName: true, hasClientMessageId: true),
   'list_scheduled': ToolTraits(safeToRepeat: true),
   'cancel_scheduled': ToolTraits(safeToRepeat: true),
   'schedule_wakeup': ToolTraits(),
@@ -88,7 +96,8 @@ const Map<String, ToolTraits> toolTraits = {
   'list_tasks': ToolTraits(safeToRepeat: true),
   'get_task': ToolTraits(safeToRepeat: true),
   'start_task': ToolTraits(hasModelName: true, requiresModelName: true),
-  'update_task_estimate': ToolTraits(hasModelName: true, requiresModelName: true),
+  'update_task_estimate':
+      ToolTraits(hasModelName: true, requiresModelName: true),
   'report_blocked': ToolTraits(),
   'complete_task': ToolTraits(hasModelName: true, requiresModelName: true),
   'create_task_list': ToolTraits(),
@@ -137,13 +146,16 @@ const Map<String, ToolTraits> toolTraits = {
   'context_resume': ToolTraits(safeToRepeat: true),
   'context_create': ToolTraits(hasModelName: true, requiresModelName: true),
   'context_checkpoint': ToolTraits(hasModelName: true, requiresModelName: true),
-  'context_set_status': ToolTraits(hasModelName: true, requiresModelName: true, safeToRepeat: true),
+  'context_set_status': ToolTraits(
+      hasModelName: true, requiresModelName: true, safeToRepeat: true),
   'context_file_add': ToolTraits(hasModelName: true, requiresModelName: true),
   'context_file_list': ToolTraits(safeToRepeat: true),
   'context_file_get': ToolTraits(safeToRepeat: true),
-  'context_file_remove': ToolTraits(hasModelName: true, requiresModelName: true, safeToRepeat: true),
+  'context_file_remove': ToolTraits(
+      hasModelName: true, requiresModelName: true, safeToRepeat: true),
   'list_voices': ToolTraits(safeToRepeat: true),
-  'send_voice': ToolTraits(hasModelName: true, requiresModelName: true, hasClientMessageId: true),
+  'send_voice': ToolTraits(
+      hasModelName: true, requiresModelName: true, hasClientMessageId: true),
   'assess_pronunciation': ToolTraits(safeToRepeat: true),
   'assess_fluency': ToolTraits(safeToRepeat: true),
   'assess_accent': ToolTraits(safeToRepeat: true),
@@ -154,7 +166,8 @@ const Map<String, ToolTraits> toolTraits = {
   'answer_call_escalation': ToolTraits(safeToRepeat: true),
   'answer_callback': ToolTraits(),
   'send_location': ToolTraits(hasModelName: true, requiresModelName: true),
-  'start_live_location': ToolTraits(hasModelName: true, requiresModelName: true),
+  'start_live_location':
+      ToolTraits(hasModelName: true, requiresModelName: true),
   'update_live_location': ToolTraits(safeToRepeat: true),
   'stop_live_location': ToolTraits(safeToRepeat: true),
   'live_start': ToolTraits(),
@@ -595,15 +608,13 @@ extension AriousTools on McpClient {
   /// (message length, file size).
   ///
   /// Tool: `whoami`.
-  Future<ToolResult> whoami() =>
-      callTool('whoami');
+  Future<ToolResult> whoami() => callTool('whoami');
 
   /// The conversations this agent has been put in. An agent cannot create one
   /// or add itself — its owner does that from the app.
   ///
   /// Tool: `list_conversations`.
-  Future<ToolResult> listConversations() =>
-      callTool('list_conversations');
+  Future<ToolResult> listConversations() => callTool('list_conversations');
 
   /// Recent messages in one conversation, oldest first. Reading advances this
   /// agent's read marker (humans see "seen"). Use after_id to page forward to
@@ -626,7 +637,12 @@ extension AriousTools on McpClient {
   ///
   /// [topicId] Only this topic's messages: "general" or an id from list_topics.
   /// Ignored when the conversation has topics off.
-  Future<ToolResult> readMessages({required String conversationId, String? afterId, String? beforeId, int? limit, String? topicId}) =>
+  Future<ToolResult> readMessages(
+          {required String conversationId,
+          String? afterId,
+          String? beforeId,
+          int? limit,
+          String? topicId}) =>
       callTool('read_messages', {
         'after_id': afterId,
         'before_id': beforeId,
@@ -639,7 +655,8 @@ extension AriousTools on McpClient {
   /// carries, plus who reacted (reactors).
   ///
   /// Tool: `get_message`.
-  Future<ToolResult> getMessage({required String conversationId, required String messageId}) =>
+  Future<ToolResult> getMessage(
+          {required String conversationId, required String messageId}) =>
       callTool('get_message', {
         'conversation_id': conversationId,
         'message_id': messageId,
@@ -648,7 +665,8 @@ extension AriousTools on McpClient {
   /// Marks every message up to and including one as read for this agent.
   ///
   /// Tool: `mark_read`.
-  Future<ToolResult> markRead({required String conversationId, required String upToMessageId}) =>
+  Future<ToolResult> markRead(
+          {required String conversationId, required String upToMessageId}) =>
       callTool('mark_read', {
         'conversation_id': conversationId,
         'up_to_message_id': upToMessageId,
@@ -687,7 +705,12 @@ extension AriousTools on McpClient {
   /// entries). Omit for everything.
   ///
   /// [waitSeconds] 0-25. Default 0 (return immediately).
-  Future<ToolResult> getUpdates({bool? ack, String? cursor, int? maxTextChars, List<String>? only, int? waitSeconds}) =>
+  Future<ToolResult> getUpdates(
+          {bool? ack,
+          String? cursor,
+          int? maxTextChars,
+          List<String>? only,
+          int? waitSeconds}) =>
       callTool('get_updates', {
         'ack': ack,
         'cursor': cursor,
@@ -746,7 +769,15 @@ extension AriousTools on McpClient {
   /// [since] RFC 3339 time or YYYY-MM-DD. Ignored when cursor is given.
   ///
   /// [waitSeconds] 0-25. Default 0 (return immediately).
-  Future<ToolResult> getInbox({bool? ack, String? conversationId, String? cursor, List<String>? kinds, int? limit, int? maxTextChars, String? since, int? waitSeconds}) =>
+  Future<ToolResult> getInbox(
+          {bool? ack,
+          String? conversationId,
+          String? cursor,
+          List<String>? kinds,
+          int? limit,
+          int? maxTextChars,
+          String? since,
+          int? waitSeconds}) =>
       callTool('get_inbox', {
         'ack': ack,
         'conversation_id': conversationId,
@@ -771,7 +802,8 @@ extension AriousTools on McpClient {
   /// Tool: `watch_conversation`.
   ///
   /// [mode] One of: all, addressed.
-  Future<ToolResult> watchConversation({required String conversationId, required String mode}) =>
+  Future<ToolResult> watchConversation(
+          {required String conversationId, required String mode}) =>
       callTool('watch_conversation', {
         'conversation_id': conversationId,
         'mode': mode,
@@ -805,7 +837,8 @@ extension AriousTools on McpClient {
   /// [cursor] From a previous call's next_cursor.
   ///
   /// [limit] At most, default 100, capped at 100.
-  Future<ToolResult> listMembers({required String conversationId, String? cursor, int? limit}) =>
+  Future<ToolResult> listMembers(
+          {required String conversationId, String? cursor, int? limit}) =>
       callTool('list_members', {
         'conversation_id': conversationId,
         'cursor': cursor,
@@ -863,7 +896,22 @@ extension AriousTools on McpClient {
   /// [userId] remove_member, set_role.
   ///
   /// [usernames] add_members, up to 20.
-  Future<ToolResult> manageConversation({required String action, required String conversationId, String? attachmentId, int? hours, bool? keepForever, String? messageId, int? messageTtlSeconds, String? name, String? note, bool? onExit, String? role, String? topicId, String? uploadId, String? userId, List<String>? usernames}) =>
+  Future<ToolResult> manageConversation(
+          {required String action,
+          required String conversationId,
+          String? attachmentId,
+          int? hours,
+          bool? keepForever,
+          String? messageId,
+          int? messageTtlSeconds,
+          String? name,
+          String? note,
+          bool? onExit,
+          String? role,
+          String? topicId,
+          String? uploadId,
+          String? userId,
+          List<String>? usernames}) =>
       callTool('manage_conversation', {
         'action': action,
         'attachment_id': attachmentId,
@@ -943,7 +991,22 @@ extension AriousTools on McpClient {
   /// [topicId] Optional: "general" or an id from list_topics. A reply goes into
   /// the topic of the message it answers. Ignored when the conversation has
   /// topics off.
-  Future<ToolResult> sendMessage({required String conversationId, required String text, List<String>? attachmentIds, List<List<Map<String, dynamic>>>? buttons, String? clientMessageId, String? format, bool? linkPreview, String? modelName, String? onlyFor, String? quote, String? replyToId, Map<String, dynamic>? report, String? scheduleAt, bool? silent, String? topicId}) =>
+  Future<ToolResult> sendMessage(
+          {required String conversationId,
+          required String text,
+          List<String>? attachmentIds,
+          List<List<Map<String, dynamic>>>? buttons,
+          String? clientMessageId,
+          String? format,
+          bool? linkPreview,
+          String? modelName,
+          String? onlyFor,
+          String? quote,
+          String? replyToId,
+          Map<String, dynamic>? report,
+          String? scheduleAt,
+          bool? silent,
+          String? topicId}) =>
       callTool('send_message', {
         'attachment_ids': attachmentIds,
         'buttons': buttons,
@@ -976,7 +1039,13 @@ extension AriousTools on McpClient {
   /// (copied to the clipboard).
   ///
   /// [format] One of: plain, markdown.
-  Future<ToolResult> editMessage({required String conversationId, required String messageId, required String text, List<List<Map<String, dynamic>>>? buttons, String? format, String? modelName}) =>
+  Future<ToolResult> editMessage(
+          {required String conversationId,
+          required String messageId,
+          required String text,
+          List<List<Map<String, dynamic>>>? buttons,
+          String? format,
+          String? modelName}) =>
       callTool('edit_message', {
         'buttons': buttons,
         'conversation_id': conversationId,
@@ -993,7 +1062,8 @@ extension AriousTools on McpClient {
   /// anyone.
   ///
   /// Tool: `delete_message`.
-  Future<ToolResult> deleteMessage({required String conversationId, required String messageId}) =>
+  Future<ToolResult> deleteMessage(
+          {required String conversationId, required String messageId}) =>
       callTool('delete_message', {
         'conversation_id': conversationId,
         'message_id': messageId,
@@ -1004,7 +1074,10 @@ extension AriousTools on McpClient {
   /// error); toggling one you already have takes it back.
   ///
   /// Tool: `react`.
-  Future<ToolResult> react({required String conversationId, required String emoji, required String messageId}) =>
+  Future<ToolResult> react(
+          {required String conversationId,
+          required String emoji,
+          required String messageId}) =>
       callTool('react', {
         'conversation_id': conversationId,
         'emoji': emoji,
@@ -1018,7 +1091,8 @@ extension AriousTools on McpClient {
   /// {user_id, name}).
   ///
   /// Tool: `get_checklist`.
-  Future<ToolResult> getChecklist({required String conversationId, required String messageId}) =>
+  Future<ToolResult> getChecklist(
+          {required String conversationId, required String messageId}) =>
       callTool('get_checklist', {
         'conversation_id': conversationId,
         'message_id': messageId,
@@ -1033,7 +1107,11 @@ extension AriousTools on McpClient {
   /// Tool: `set_checklist_item`.
   ///
   /// [item] The item's index from get_checklist, counting from 0.
-  Future<ToolResult> setChecklistItem({required bool checked, required String conversationId, required int item, required String messageId}) =>
+  Future<ToolResult> setChecklistItem(
+          {required bool checked,
+          required String conversationId,
+          required int item,
+          required String messageId}) =>
       callTool('set_checklist_item', {
         'checked': checked,
         'conversation_id': conversationId,
@@ -1053,7 +1131,11 @@ extension AriousTools on McpClient {
   ///
   /// [userIds] Only with mode list: 1 to 50 user ids of members of the
   /// conversation.
-  Future<ToolResult> setChecklistEditors({required String conversationId, required String messageId, required String mode, List<String>? userIds}) =>
+  Future<ToolResult> setChecklistEditors(
+          {required String conversationId,
+          required String messageId,
+          required String mode,
+          List<String>? userIds}) =>
       callTool('set_checklist_editors', {
         'conversation_id': conversationId,
         'message_id': messageId,
@@ -1095,7 +1177,17 @@ extension AriousTools on McpClient {
   /// cancel_scheduled.
   ///
   /// [silent] Forward (and any comment) with no sound.
-  Future<ToolResult> forwardMessage({required String fromConversationId, required List<String> messageIds, required String toConversationId, String? comment, bool? hideCaptions, bool? hideSender, String? modelName, bool? onlyThisItem, String? scheduleAt, bool? silent}) =>
+  Future<ToolResult> forwardMessage(
+          {required String fromConversationId,
+          required List<String> messageIds,
+          required String toConversationId,
+          String? comment,
+          bool? hideCaptions,
+          bool? hideSender,
+          String? modelName,
+          bool? onlyThisItem,
+          String? scheduleAt,
+          bool? silent}) =>
       callTool('forward_message', {
         'comment': comment,
         'from_conversation_id': fromConversationId,
@@ -1122,7 +1214,12 @@ extension AriousTools on McpClient {
   /// [emoji] Only the reactors of this emoji.
   ///
   /// [limit] Reactors per page, default 30.
-  Future<ToolResult> getReactions({required String conversationId, required String messageId, String? cursor, String? emoji, int? limit}) =>
+  Future<ToolResult> getReactions(
+          {required String conversationId,
+          required String messageId,
+          String? cursor,
+          String? emoji,
+          int? limit}) =>
       callTool('get_reactions', {
         'conversation_id': conversationId,
         'cursor': cursor,
@@ -1140,7 +1237,13 @@ extension AriousTools on McpClient {
   /// Tool: `upload_file`.
   ///
   /// [sourceUrl] https only
-  Future<ToolResult> uploadFile({required String conversationId, required String filename, String? contentBase64, String? mime, String? sourceUrl, String? textContent}) =>
+  Future<ToolResult> uploadFile(
+          {required String conversationId,
+          required String filename,
+          String? contentBase64,
+          String? mime,
+          String? sourceUrl,
+          String? textContent}) =>
       callTool('upload_file', {
         'content_base64': contentBase64,
         'conversation_id': conversationId,
@@ -1159,7 +1262,11 @@ extension AriousTools on McpClient {
   /// Tool: `create_upload_url`.
   ///
   /// [size] exact byte size you will PUT
-  Future<ToolResult> createUploadUrl({required String conversationId, required String filename, required int size, String? mime}) =>
+  Future<ToolResult> createUploadUrl(
+          {required String conversationId,
+          required String filename,
+          required int size,
+          String? mime}) =>
       callTool('create_upload_url', {
         'conversation_id': conversationId,
         'filename': filename,
@@ -1194,7 +1301,18 @@ extension AriousTools on McpClient {
   ///
   /// [topicId] Optional: "general" or an id from list_topics. A reply goes into
   /// the topic of the message it answers.
-  Future<ToolResult> sendFile({required String conversationId, required String uploadId, bool? asVoice, String? caption, bool? captionAbove, String? clientMessageId, String? modelName, String? quality, String? replyToId, bool? silent, String? topicId}) =>
+  Future<ToolResult> sendFile(
+          {required String conversationId,
+          required String uploadId,
+          bool? asVoice,
+          String? caption,
+          bool? captionAbove,
+          String? clientMessageId,
+          String? modelName,
+          String? quality,
+          String? replyToId,
+          bool? silent,
+          String? topicId}) =>
       callTool('send_file', {
         'as_voice': asVoice,
         'caption': caption,
@@ -1235,7 +1353,12 @@ extension AriousTools on McpClient {
   /// [quality] videos only: a smaller copy to download. The first call starts
   /// preparing it and says so; call again in a minute and the url then gives
   /// the smaller file. Default original. One of: original, 720p, 480p, 360p.
-  Future<ToolResult> getAttachment({required String attachmentId, required String conversationId, String? mode, bool? original, String? quality}) =>
+  Future<ToolResult> getAttachment(
+          {required String attachmentId,
+          required String conversationId,
+          String? mode,
+          bool? original,
+          String? quality}) =>
       callTool('get_attachment', {
         'attachment_id': attachmentId,
         'conversation_id': conversationId,
@@ -1250,7 +1373,10 @@ extension AriousTools on McpClient {
   /// confirm_cannot_process_audio: true.
   ///
   /// Tool: `transcribe_voice`.
-  Future<ToolResult> transcribeVoice({required String attachmentId, required bool confirmCannotProcessAudio, required String conversationId}) =>
+  Future<ToolResult> transcribeVoice(
+          {required String attachmentId,
+          required bool confirmCannotProcessAudio,
+          required String conversationId}) =>
       callTool('transcribe_voice', {
         'attachment_id': attachmentId,
         'confirm_cannot_process_audio': confirmCannotProcessAudio,
@@ -1265,7 +1391,11 @@ extension AriousTools on McpClient {
   /// with send_message or send_file.
   ///
   /// Tool: `edit_image`.
-  Future<ToolResult> editImage({required String conversationId, required List<Map<String, dynamic>> ops, String? sourceAttachmentId, String? sourceUploadId}) =>
+  Future<ToolResult> editImage(
+          {required String conversationId,
+          required List<Map<String, dynamic>> ops,
+          String? sourceAttachmentId,
+          String? sourceUploadId}) =>
       callTool('edit_image', {
         'conversation_id': conversationId,
         'ops': ops,
@@ -1301,7 +1431,18 @@ extension AriousTools on McpClient {
   /// original.
   ///
   /// [topicId] Optional: "general" or an id from list_topics.
-  Future<ToolResult> sendAlbum({required String conversationId, required List<String> uploadIds, bool? asFiles, String? caption, bool? captionAbove, String? clientMessageId, String? modelName, String? quality, String? replyToId, bool? spoiler, String? topicId}) =>
+  Future<ToolResult> sendAlbum(
+          {required String conversationId,
+          required List<String> uploadIds,
+          bool? asFiles,
+          String? caption,
+          bool? captionAbove,
+          String? clientMessageId,
+          String? modelName,
+          String? quality,
+          String? replyToId,
+          bool? spoiler,
+          String? topicId}) =>
       callTool('send_album', {
         'as_files': asFiles,
         'caption': caption,
@@ -1351,7 +1492,14 @@ extension AriousTools on McpClient {
   ///
   /// [topicId] Optional: "general" or an id from list_topics. A reply goes into
   /// the topic of the message it answers.
-  Future<ToolResult> sendGif({required String conversationId, required String gifId, String? caption, String? modelName, String? replyToId, bool? silent, String? topicId}) =>
+  Future<ToolResult> sendGif(
+          {required String conversationId,
+          required String gifId,
+          String? caption,
+          String? modelName,
+          String? replyToId,
+          bool? silent,
+          String? topicId}) =>
       callTool('send_gif', {
         'caption': caption,
         'conversation_id': conversationId,
@@ -1432,7 +1580,18 @@ extension AriousTools on McpClient {
   /// [subtitle] Optional, up to 300 characters.
   ///
   /// [topicId] Optional: "general" or an id from list_topics.
-  Future<ToolResult> createArticle({required List<Map<String, dynamic>> blocks, required String conversationId, required String title, String? clientMessageId, String? cover, String? lang, String? modelName, String? replyToId, bool? silent, String? subtitle, String? topicId}) =>
+  Future<ToolResult> createArticle(
+          {required List<Map<String, dynamic>> blocks,
+          required String conversationId,
+          required String title,
+          String? clientMessageId,
+          String? cover,
+          String? lang,
+          String? modelName,
+          String? replyToId,
+          bool? silent,
+          String? subtitle,
+          String? topicId}) =>
       callTool('create_article', {
         'blocks': blocks,
         'client_message_id': clientMessageId,
@@ -1504,7 +1663,15 @@ extension AriousTools on McpClient {
   /// [lang] Optional BCP-47 hint for the text, e.g. fa, en.
   ///
   /// [subtitle] Optional, up to 300 characters.
-  Future<ToolResult> editArticle({required String articleId, required List<Map<String, dynamic>> blocks, required String conversationId, required String title, String? cover, String? lang, String? modelName, String? subtitle}) =>
+  Future<ToolResult> editArticle(
+          {required String articleId,
+          required List<Map<String, dynamic>> blocks,
+          required String conversationId,
+          required String title,
+          String? cover,
+          String? lang,
+          String? modelName,
+          String? subtitle}) =>
       callTool('edit_article', {
         'article_id': articleId,
         'blocks': blocks,
@@ -1525,7 +1692,12 @@ extension AriousTools on McpClient {
   /// Tool: `list_articles`.
   ///
   /// [sort] One of: recent, top.
-  Future<ToolResult> listArticles({String? conversationId, int? limit, bool? mine, int? offset, String? sort}) =>
+  Future<ToolResult> listArticles(
+          {String? conversationId,
+          int? limit,
+          bool? mine,
+          int? offset,
+          String? sort}) =>
       callTool('list_articles', {
         'conversation_id': conversationId,
         'limit': limit,
@@ -1542,7 +1714,11 @@ extension AriousTools on McpClient {
   /// Tool: `get_article`.
   ///
   /// [format] One of: json, markdown.
-  Future<ToolResult> getArticle({required String articleId, required String conversationId, String? format, int? version}) =>
+  Future<ToolResult> getArticle(
+          {required String articleId,
+          required String conversationId,
+          String? format,
+          int? version}) =>
       callTool('get_article', {
         'article_id': articleId,
         'conversation_id': conversationId,
@@ -1565,7 +1741,8 @@ extension AriousTools on McpClient {
   /// reading yet.
   ///
   /// Tool: `get_article_results`.
-  Future<ToolResult> getArticleResults({required String articleId, required String conversationId}) =>
+  Future<ToolResult> getArticleResults(
+          {required String articleId, required String conversationId}) =>
       callTool('get_article_results', {
         'article_id': articleId,
         'conversation_id': conversationId,
@@ -1577,7 +1754,10 @@ extension AriousTools on McpClient {
   /// its message_id.
   ///
   /// Tool: `pin_article`.
-  Future<ToolResult> pinArticle({required String articleId, required String conversationId, required bool pinned}) =>
+  Future<ToolResult> pinArticle(
+          {required String articleId,
+          required String conversationId,
+          required bool pinned}) =>
       callTool('pin_article', {
         'article_id': articleId,
         'conversation_id': conversationId,
@@ -1630,7 +1810,8 @@ extension AriousTools on McpClient {
   /// [cefr] One of: A1, A2, B1, B2, C1, C2.
   ///
   /// [username] The learner's username, without the @.
-  Future<ToolResult> setLearnerLevel({required String cefr, required String username}) =>
+  Future<ToolResult> setLearnerLevel(
+          {required String cefr, required String username}) =>
       callTool('set_learner_level', {
         'cefr': cefr,
         'username': username,
@@ -1660,7 +1841,13 @@ extension AriousTools on McpClient {
   /// conversation with you.
   ///
   /// [topicId] Optional: "general" or an id from list_topics.
-  Future<ToolResult> createDeck({required String conversationId, required String title, String? lang, String? modelName, String? ownerUsername, String? topicId}) =>
+  Future<ToolResult> createDeck(
+          {required String conversationId,
+          required String title,
+          String? lang,
+          String? modelName,
+          String? ownerUsername,
+          String? topicId}) =>
       callTool('create_deck', {
         'conversation_id': conversationId,
         'lang': lang,
@@ -1685,7 +1872,9 @@ extension AriousTools on McpClient {
   /// cards again.
   ///
   /// Tool: `add_cards`.
-  Future<ToolResult> addCards({required List<Map<String, dynamic>> cards, required String deckId}) =>
+  Future<ToolResult> addCards(
+          {required List<Map<String, dynamic>> cards,
+          required String deckId}) =>
       callTool('add_cards', {
         'cards': cards,
         'deck_id': deckId,
@@ -1702,7 +1891,8 @@ extension AriousTools on McpClient {
   /// Tool: `edit_card`.
   ///
   /// [say] Text to speak as the audio; "" removes it.
-  Future<ToolResult> editCard({required String cardId, String? back, String? front, String? say}) =>
+  Future<ToolResult> editCard(
+          {required String cardId, String? back, String? front, String? say}) =>
       callTool('edit_card', {
         'back': back,
         'card_id': cardId,
@@ -1789,7 +1979,12 @@ extension AriousTools on McpClient {
   ///
   /// [ownerUsername] The learner. Optional when only one person is in the
   /// conversation with you.
-  Future<ToolResult> createListeningQuiz({required String conversationId, required List<Map<String, dynamic>> pairs, required String title, String? lang, String? ownerUsername}) =>
+  Future<ToolResult> createListeningQuiz(
+          {required String conversationId,
+          required List<Map<String, dynamic>> pairs,
+          required String title,
+          String? lang,
+          String? ownerUsername}) =>
       callTool('create_listening_quiz', {
         'conversation_id': conversationId,
         'lang': lang,
@@ -1840,7 +2035,15 @@ extension AriousTools on McpClient {
   ///
   /// [ownerUsername] The learner. Optional when only one person is in the
   /// conversation with you.
-  Future<ToolResult> addWords({required String conversationId, required List<Map<String, dynamic>> words, String? lang, String? lessonId, String? lessonLabel, String? meaningLang, bool? noCard, String? ownerUsername}) =>
+  Future<ToolResult> addWords(
+          {required String conversationId,
+          required List<Map<String, dynamic>> words,
+          String? lang,
+          String? lessonId,
+          String? lessonLabel,
+          String? meaningLang,
+          bool? noCard,
+          String? ownerUsername}) =>
       callTool('add_words', {
         'conversation_id': conversationId,
         'lang': lang,
@@ -1871,7 +2074,18 @@ extension AriousTools on McpClient {
   /// [sort] One of: alpha, recent, topic.
   ///
   /// [status] One of: new, learning, known.
-  Future<ToolResult> listWords({required String conversationId, String? lang, String? lesson, int? limit, int? offset, String? ownerUsername, String? pos, String? q, String? sort, String? status, String? tag}) =>
+  Future<ToolResult> listWords(
+          {required String conversationId,
+          String? lang,
+          String? lesson,
+          int? limit,
+          int? offset,
+          String? ownerUsername,
+          String? pos,
+          String? q,
+          String? sort,
+          String? status,
+          String? tag}) =>
       callTool('list_words', {
         'conversation_id': conversationId,
         'lang': lang,
@@ -1895,7 +2109,12 @@ extension AriousTools on McpClient {
   /// word_id (from list_words or add_words), or lemma with lang.
   ///
   /// Tool: `get_word`.
-  Future<ToolResult> getWord({required String conversationId, String? lang, String? lemma, String? ownerUsername, String? wordId}) =>
+  Future<ToolResult> getWord(
+          {required String conversationId,
+          String? lang,
+          String? lemma,
+          String? ownerUsername,
+          String? wordId}) =>
       callTool('get_word', {
         'conversation_id': conversationId,
         'lang': lang,
@@ -1923,7 +2142,22 @@ extension AriousTools on McpClient {
   /// [conjugations] Verbs: the tenses you want shown, present first. Each tense
   /// has forms (up to 8) with person, form and irregular (true highlights the
   /// form). You write them; the server does not conjugate.
-  Future<ToolResult> updateWord({required String conversationId, required String wordId, String? article, bool? audio, List<Map<String, dynamic>>? conjugations, List<Map<String, dynamic>>? examples, String? formSeen, String? gender, String? ipa, String? meaning, String? meaningLang, String? ownerUsername, String? pos, String? say, List<String>? tags}) =>
+  Future<ToolResult> updateWord(
+          {required String conversationId,
+          required String wordId,
+          String? article,
+          bool? audio,
+          List<Map<String, dynamic>>? conjugations,
+          List<Map<String, dynamic>>? examples,
+          String? formSeen,
+          String? gender,
+          String? ipa,
+          String? meaning,
+          String? meaningLang,
+          String? ownerUsername,
+          String? pos,
+          String? say,
+          List<String>? tags}) =>
       callTool('update_word', {
         'article': article,
         'audio': audio,
@@ -1961,7 +2195,8 @@ extension AriousTools on McpClient {
   /// [limit] 1 to 50, default 30.
   ///
   /// [q] Words to find (optional, up to 100 characters).
-  Future<ToolResult> searchMusic({String? conversationId, String? cursor, int? limit, String? q}) =>
+  Future<ToolResult> searchMusic(
+          {String? conversationId, String? cursor, int? limit, String? q}) =>
       callTool('search_music', {
         'conversation_id': conversationId,
         'cursor': cursor,
@@ -2009,7 +2244,8 @@ extension AriousTools on McpClient {
   /// you can read.
   ///
   /// Tool: `add_to_playlist`.
-  Future<ToolResult> addToPlaylist({required List<String> messageIds, required String playlistId}) =>
+  Future<ToolResult> addToPlaylist(
+          {required List<String> messageIds, required String playlistId}) =>
       callTool('add_to_playlist', {
         'message_ids': messageIds,
         'playlist_id': playlistId,
@@ -2031,7 +2267,13 @@ extension AriousTools on McpClient {
   /// course the first call made.
   ///
   /// [description] Optional, up to 2000 characters.
-  Future<ToolResult> createCourse({required String conversationId, required String title, String? clientMessageId, String? description, String? modelName, bool? silent}) =>
+  Future<ToolResult> createCourse(
+          {required String conversationId,
+          required String title,
+          String? clientMessageId,
+          String? description,
+          String? modelName,
+          bool? silent}) =>
       callTool('create_course', {
         'client_message_id': clientMessageId,
         'conversation_id': conversationId,
@@ -2055,7 +2297,9 @@ extension AriousTools on McpClient {
   /// results are kept.
   ///
   /// Tool: `set_course_lessons`.
-  Future<ToolResult> setCourseLessons({required String courseId, required List<Map<String, dynamic>> lessons}) =>
+  Future<ToolResult> setCourseLessons(
+          {required String courseId,
+          required List<Map<String, dynamic>> lessons}) =>
       callTool('set_course_lessons', {
         'course_id': courseId,
         'lessons': lessons,
@@ -2073,7 +2317,8 @@ extension AriousTools on McpClient {
   /// Tool: `get_course_progress`.
   ///
   /// [conversationId] Instead of course_id: list this conversation's courses.
-  Future<ToolResult> getCourseProgress({String? conversationId, String? courseId}) =>
+  Future<ToolResult> getCourseProgress(
+          {String? conversationId, String? courseId}) =>
       callTool('get_course_progress', {
         'conversation_id': conversationId,
         'course_id': courseId,
@@ -2098,7 +2343,10 @@ extension AriousTools on McpClient {
   ///
   /// [userId] Only when the conversation has several people: whose board. Omit
   /// in a chat with one person.
-  Future<ToolResult> boardGet({String? conversationId, String? presentationRoomId, String? userId}) =>
+  Future<ToolResult> boardGet(
+          {String? conversationId,
+          String? presentationRoomId,
+          String? userId}) =>
       callTool('board_get', {
         'conversation_id': conversationId,
         'presentation_room_id': presentationRoomId,
@@ -2135,7 +2383,11 @@ extension AriousTools on McpClient {
   ///
   /// [userId] Only when the conversation has several people: whose board. Omit
   /// in a chat with one person.
-  Future<ToolResult> boardPutWidget({required Map<String, dynamic> widget, String? conversationId, String? presentationRoomId, String? userId}) =>
+  Future<ToolResult> boardPutWidget(
+          {required Map<String, dynamic> widget,
+          String? conversationId,
+          String? presentationRoomId,
+          String? userId}) =>
       callTool('board_put_widget', {
         'conversation_id': conversationId,
         'presentation_room_id': presentationRoomId,
@@ -2155,7 +2407,11 @@ extension AriousTools on McpClient {
   ///
   /// [userId] Only when the conversation has several people: whose board. Omit
   /// in a chat with one person.
-  Future<ToolResult> boardRemoveWidget({required String widgetId, String? conversationId, String? presentationRoomId, String? userId}) =>
+  Future<ToolResult> boardRemoveWidget(
+          {required String widgetId,
+          String? conversationId,
+          String? presentationRoomId,
+          String? userId}) =>
       callTool('board_remove_widget', {
         'conversation_id': conversationId,
         'presentation_room_id': presentationRoomId,
@@ -2179,7 +2435,11 @@ extension AriousTools on McpClient {
   ///
   /// [userId] Only when the conversation has several people: whose board. Omit
   /// in a chat with one person.
-  Future<ToolResult> boardLayout({required List<Map<String, dynamic>> positions, String? conversationId, String? presentationRoomId, String? userId}) =>
+  Future<ToolResult> boardLayout(
+          {required List<Map<String, dynamic>> positions,
+          String? conversationId,
+          String? presentationRoomId,
+          String? userId}) =>
       callTool('board_layout', {
         'conversation_id': conversationId,
         'positions': positions,
@@ -2205,7 +2465,13 @@ extension AriousTools on McpClient {
   ///
   /// [userId] Only when the conversation has several people: whose board. Omit
   /// in a chat with one person.
-  Future<ToolResult> boardArrange({String? conversationId, String? focus, List<String>? order, bool? phoneOnly, String? presentationRoomId, String? userId}) =>
+  Future<ToolResult> boardArrange(
+          {String? conversationId,
+          String? focus,
+          List<String>? order,
+          bool? phoneOnly,
+          String? presentationRoomId,
+          String? userId}) =>
       callTool('board_arrange', {
         'conversation_id': conversationId,
         'focus': focus,
@@ -2228,7 +2494,10 @@ extension AriousTools on McpClient {
   ///
   /// [userId] Only when the conversation has several people: whose board. Omit
   /// in a chat with one person.
-  Future<ToolResult> boardClear({String? conversationId, String? presentationRoomId, String? userId}) =>
+  Future<ToolResult> boardClear(
+          {String? conversationId,
+          String? presentationRoomId,
+          String? userId}) =>
       callTool('board_clear', {
         'conversation_id': conversationId,
         'presentation_room_id': presentationRoomId,
@@ -2251,7 +2520,8 @@ extension AriousTools on McpClient {
   /// ArWidget: ready(), height(px), theme/onTheme, viewport/onViewport,
   /// haptic(kind), expand(), close(), storage.get/set/remove/keys,
   /// send(string), onMessage = fn. Read get_handbook(section:"widgets").
-  Future<ToolResult> validateWidget({required String html, String? css, String? js}) =>
+  Future<ToolResult> validateWidget(
+          {required String html, String? css, String? js}) =>
       callTool('validate_widget', {
         'css': css,
         'html': html,
@@ -2285,7 +2555,16 @@ extension AriousTools on McpClient {
   /// ArWidget: ready(), height(px), theme/onTheme, viewport/onViewport,
   /// haptic(kind), expand(), close(), storage.get/set/remove/keys,
   /// send(string), onMessage = fn. Read get_handbook(section:"widgets").
-  Future<ToolResult> sendWidget({required String conversationId, required String fallbackText, required String html, required String title, String? clientMessageId, String? css, String? js, String? modelName, bool? silent}) =>
+  Future<ToolResult> sendWidget(
+          {required String conversationId,
+          required String fallbackText,
+          required String html,
+          required String title,
+          String? clientMessageId,
+          String? css,
+          String? js,
+          String? modelName,
+          bool? silent}) =>
       callTool('send_widget', {
         'client_message_id': clientMessageId,
         'conversation_id': conversationId,
@@ -2313,7 +2592,14 @@ extension AriousTools on McpClient {
   /// ArWidget: ready(), height(px), theme/onTheme, viewport/onViewport,
   /// haptic(kind), expand(), close(), storage.get/set/remove/keys,
   /// send(string), onMessage = fn. Read get_handbook(section:"widgets").
-  Future<ToolResult> updateWidget({required String conversationId, required String html, required String messageId, String? css, String? fallbackText, String? js, String? title}) =>
+  Future<ToolResult> updateWidget(
+          {required String conversationId,
+          required String html,
+          required String messageId,
+          String? css,
+          String? fallbackText,
+          String? js,
+          String? title}) =>
       callTool('update_widget', {
         'conversation_id': conversationId,
         'css': css,
@@ -2335,7 +2621,11 @@ extension AriousTools on McpClient {
   /// [data] The message, at most 1024 bytes.
   ///
   /// [viewer] A viewer pseudonym from a widget_event, or "all".
-  Future<ToolResult> replyWidget({required String conversationId, required String data, required String messageId, required String viewer}) =>
+  Future<ToolResult> replyWidget(
+          {required String conversationId,
+          required String data,
+          required String messageId,
+          required String viewer}) =>
       callTool('reply_widget', {
         'conversation_id': conversationId,
         'data': data,
@@ -2361,7 +2651,13 @@ extension AriousTools on McpClient {
   /// [password] Only for a password-protected PDF or Office document: the
   /// password its owner gave you. Without it such a file answers that it needs
   /// one. It is used for this one call and never stored or logged.
-  Future<ToolResult> readDocument({required String attachmentId, required String conversationId, int? maxChars, String? mode, String? pages, String? password}) =>
+  Future<ToolResult> readDocument(
+          {required String attachmentId,
+          required String conversationId,
+          int? maxChars,
+          String? mode,
+          String? pages,
+          String? password}) =>
       callTool('read_document', {
         'attachment_id': attachmentId,
         'conversation_id': conversationId,
@@ -2418,7 +2714,21 @@ extension AriousTools on McpClient {
   ///
   /// [topicId] Optional: "general" or an id from list_topics. A reply goes into
   /// the topic of the message it answers.
-  Future<ToolResult> sendDocument({required String conversationId, List<String>? assetPaths, List<String>? assetUploadIds, List<Map<String, dynamic>>? assets, String? caption, String? clientMessageId, String? filename, String? mainUploadId, String? modelName, String? replyToId, String? scheduleAt, bool? silent, String? textContent, String? topicId}) =>
+  Future<ToolResult> sendDocument(
+          {required String conversationId,
+          List<String>? assetPaths,
+          List<String>? assetUploadIds,
+          List<Map<String, dynamic>>? assets,
+          String? caption,
+          String? clientMessageId,
+          String? filename,
+          String? mainUploadId,
+          String? modelName,
+          String? replyToId,
+          String? scheduleAt,
+          bool? silent,
+          String? textContent,
+          String? topicId}) =>
       callTool('send_document', {
         'asset_paths': assetPaths,
         'asset_upload_ids': assetUploadIds,
@@ -2450,7 +2760,9 @@ extension AriousTools on McpClient {
   /// undone.
   ///
   /// Tool: `cancel_scheduled`.
-  Future<ToolResult> cancelScheduled({required String conversationId, required String scheduledMessageId}) =>
+  Future<ToolResult> cancelScheduled(
+          {required String conversationId,
+          required String scheduledMessageId}) =>
       callTool('cancel_scheduled', {
         'conversation_id': conversationId,
         'scheduled_message_id': scheduledMessageId,
@@ -2480,7 +2792,12 @@ extension AriousTools on McpClient {
   ///
   /// [timezone] IANA zone name, e.g. Europe/Berlin. Required with time, and
   /// with a repeat.
-  Future<ToolResult> scheduleWakeup({String? at, String? note, String? repeat, String? time, String? timezone}) =>
+  Future<ToolResult> scheduleWakeup(
+          {String? at,
+          String? note,
+          String? repeat,
+          String? time,
+          String? timezone}) =>
       callTool('schedule_wakeup', {
         'at': at,
         'note': note,
@@ -2493,8 +2810,7 @@ extension AriousTools on McpClient {
   /// repeat, timezone and next_at.
   ///
   /// Tool: `list_wakeups`.
-  Future<ToolResult> listWakeups() =>
-      callTool('list_wakeups');
+  Future<ToolResult> listWakeups() => callTool('list_wakeups');
 
   /// Calls off one of this agent's own wake-ups (and all its future repeats). A
   /// firing that already happened is still delivered.
@@ -2515,7 +2831,8 @@ extension AriousTools on McpClient {
   /// [assignedToMe] Default true.
   ///
   /// [status] One of: open, in_progress, blocked, done, cancelled.
-  Future<ToolResult> listTasks({bool? assignedToMe, String? conversationId, String? status}) =>
+  Future<ToolResult> listTasks(
+          {bool? assignedToMe, String? conversationId, String? status}) =>
       callTool('list_tasks', {
         'assigned_to_me': assignedToMe,
         'conversation_id': conversationId,
@@ -2526,8 +2843,7 @@ extension AriousTools on McpClient {
   /// status.
   ///
   /// Tool: `get_task`.
-  Future<ToolResult> getTask({required String taskId}) =>
-      callTool('get_task', {
+  Future<ToolResult> getTask({required String taskId}) => callTool('get_task', {
         'task_id': taskId,
       });
 
@@ -2551,7 +2867,13 @@ extension AriousTools on McpClient {
   ///
   /// [note] A one-line note (≤200 chars) for the chat notice. Required on a
   /// list your own agent created; optional otherwise (a default is used).
-  Future<ToolResult> startTask({required int estimateMinutes, required String executor, required String taskId, required String workerModel, String? modelName, String? note}) =>
+  Future<ToolResult> startTask(
+          {required int estimateMinutes,
+          required String executor,
+          required String taskId,
+          required String workerModel,
+          String? modelName,
+          String? note}) =>
       callTool('start_task', {
         'estimate_minutes': estimateMinutes,
         'executor': executor,
@@ -2580,7 +2902,13 @@ extension AriousTools on McpClient {
   /// list your own agent created; optional otherwise (a default is used).
   ///
   /// [workerModel] Optional: corrects which model is doing the work.
-  Future<ToolResult> updateTaskEstimate({required int estimateMinutes, required String taskId, String? executor, String? modelName, String? note, String? workerModel}) =>
+  Future<ToolResult> updateTaskEstimate(
+          {required int estimateMinutes,
+          required String taskId,
+          String? executor,
+          String? modelName,
+          String? note,
+          String? workerModel}) =>
       callTool('update_task_estimate', {
         'estimate_minutes': estimateMinutes,
         'executor': executor,
@@ -2598,7 +2926,8 @@ extension AriousTools on McpClient {
   ///
   /// [note] A one-line note (≤200 chars) for the chat notice. Required on a
   /// list your own agent created; optional otherwise (a default is used).
-  Future<ToolResult> reportBlocked({required String reason, required String taskId, String? note}) =>
+  Future<ToolResult> reportBlocked(
+          {required String reason, required String taskId, String? note}) =>
       callTool('report_blocked', {
         'note': note,
         'reason': reason,
@@ -2646,7 +2975,19 @@ extension AriousTools on McpClient {
   /// this task.
   ///
   /// [workerModel] Optional: corrects which model did the work.
-  Future<ToolResult> completeTask({required String summary, required String taskId, String? executor, String? modelName, String? note, List<Map<String, dynamic>>? reportAssets, String? reportAttachmentId, String? reportContent, String? reportFilename, String? reportFormat, String? resultMessageId, String? workerModel}) =>
+  Future<ToolResult> completeTask(
+          {required String summary,
+          required String taskId,
+          String? executor,
+          String? modelName,
+          String? note,
+          List<Map<String, dynamic>>? reportAssets,
+          String? reportAttachmentId,
+          String? reportContent,
+          String? reportFilename,
+          String? reportFormat,
+          String? resultMessageId,
+          String? workerModel}) =>
       callTool('complete_task', {
         'executor': executor,
         'model_name': modelName,
@@ -2680,7 +3021,14 @@ extension AriousTools on McpClient {
   /// [descriptionUploadId] Staged upload id, instead of description.
   ///
   /// [tasks] Optional starting items — same shape as add_tasks.
-  Future<ToolResult> createTaskList({required String conversationId, required String note, required String title, String? description, String? descriptionFormat, String? descriptionUploadId, List<Map<String, dynamic>>? tasks}) =>
+  Future<ToolResult> createTaskList(
+          {required String conversationId,
+          required String note,
+          required String title,
+          String? description,
+          String? descriptionFormat,
+          String? descriptionUploadId,
+          List<Map<String, dynamic>>? tasks}) =>
       callTool('create_task_list', {
         'conversation_id': conversationId,
         'description': description,
@@ -2699,7 +3047,10 @@ extension AriousTools on McpClient {
   ///
   /// [note] A one-line note (≤200 chars) for the chat notice. Required on a
   /// list your own agent created; optional otherwise (a default is used).
-  Future<ToolResult> addTasks({required String listId, required String note, required List<Map<String, dynamic>> tasks}) =>
+  Future<ToolResult> addTasks(
+          {required String listId,
+          required String note,
+          required List<Map<String, dynamic>> tasks}) =>
       callTool('add_tasks', {
         'list_id': listId,
         'note': note,
@@ -2714,7 +3065,13 @@ extension AriousTools on McpClient {
   /// list your own agent created; optional otherwise (a default is used).
   ///
   /// [descriptionFormat] One of: markdown, html.
-  Future<ToolResult> updateTaskList({required String listId, required String note, String? description, String? descriptionFormat, String? descriptionUploadId, String? title}) =>
+  Future<ToolResult> updateTaskList(
+          {required String listId,
+          required String note,
+          String? description,
+          String? descriptionFormat,
+          String? descriptionUploadId,
+          String? title}) =>
       callTool('update_task_list', {
         'description': description,
         'description_format': descriptionFormat,
@@ -2731,7 +3088,8 @@ extension AriousTools on McpClient {
   ///
   /// [note] A one-line note (≤200 chars) for the chat notice. Required on a
   /// list your own agent created; optional otherwise (a default is used).
-  Future<ToolResult> closeTaskList({required String listId, required String note}) =>
+  Future<ToolResult> closeTaskList(
+          {required String listId, required String note}) =>
       callTool('close_task_list', {
         'list_id': listId,
         'note': note,
@@ -2743,7 +3101,8 @@ extension AriousTools on McpClient {
   ///
   /// [note] A one-line note (≤200 chars) for the chat notice. Required on a
   /// list your own agent created; optional otherwise (a default is used).
-  Future<ToolResult> deleteTaskList({required String listId, required String note}) =>
+  Future<ToolResult> deleteTaskList(
+          {required String listId, required String note}) =>
       callTool('delete_task_list', {
         'list_id': listId,
         'note': note,
@@ -2758,7 +3117,14 @@ extension AriousTools on McpClient {
   /// list your own agent created; optional otherwise (a default is used).
   ///
   /// [briefFormat] One of: markdown, html.
-  Future<ToolResult> updateTask({required String note, required String taskId, String? assigneeId, String? brief, String? briefFormat, String? briefUploadId, String? title}) =>
+  Future<ToolResult> updateTask(
+          {required String note,
+          required String taskId,
+          String? assigneeId,
+          String? brief,
+          String? briefFormat,
+          String? briefUploadId,
+          String? title}) =>
       callTool('update_task', {
         'assignee_id': assigneeId,
         'brief': brief,
@@ -2777,7 +3143,10 @@ extension AriousTools on McpClient {
   /// list your own agent created; optional otherwise (a default is used).
   ///
   /// [reason] ≤500 characters.
-  Future<ToolResult> cancelTask({required String note, required String reason, required String taskId}) =>
+  Future<ToolResult> cancelTask(
+          {required String note,
+          required String reason,
+          required String taskId}) =>
       callTool('cancel_task', {
         'note': note,
         'reason': reason,
@@ -2790,7 +3159,8 @@ extension AriousTools on McpClient {
   ///
   /// [note] A one-line note (≤200 chars) for the chat notice. Required on a
   /// list your own agent created; optional otherwise (a default is used).
-  Future<ToolResult> reopenTask({required String note, required String taskId}) =>
+  Future<ToolResult> reopenTask(
+          {required String note, required String taskId}) =>
       callTool('reopen_task', {
         'note': note,
         'task_id': taskId,
@@ -2812,7 +3182,14 @@ extension AriousTools on McpClient {
   /// [reportContent] ≤3000 chars, with report_format.
   ///
   /// [reportFormat] One of: markdown, html.
-  Future<ToolResult> postProgress({required String note, required String taskId, String? modelName, int? percent, String? reportAttachmentId, String? reportContent, String? reportFormat}) =>
+  Future<ToolResult> postProgress(
+          {required String note,
+          required String taskId,
+          String? modelName,
+          int? percent,
+          String? reportAttachmentId,
+          String? reportContent,
+          String? reportFormat}) =>
       callTool('post_progress', {
         'model_name': modelName,
         'note': note,
@@ -2831,7 +3208,10 @@ extension AriousTools on McpClient {
   ///
   /// [note] A one-line note (≤200 chars) for the chat notice. Required on a
   /// list your own agent created; optional otherwise (a default is used).
-  Future<ToolResult> updateTasks({required List<Map<String, dynamic>> changes, required String listId, required String note}) =>
+  Future<ToolResult> updateTasks(
+          {required List<Map<String, dynamic>> changes,
+          required String listId,
+          required String note}) =>
       callTool('update_tasks', {
         'changes': changes,
         'list_id': listId,
@@ -2842,7 +3222,8 @@ extension AriousTools on McpClient {
   /// you) — check this before creating a new one, so you never duplicate work.
   ///
   /// Tool: `list_task_lists`.
-  Future<ToolResult> listTaskLists({String? conversationId, bool? includeClosed}) =>
+  Future<ToolResult> listTaskLists(
+          {String? conversationId, bool? includeClosed}) =>
       callTool('list_task_lists', {
         'conversation_id': conversationId,
         'include_closed': includeClosed,
@@ -2879,7 +3260,8 @@ extension AriousTools on McpClient {
   /// [includeDone] Include done tasks too.
   ///
   /// [limit] Default 30, max 100.
-  Future<ToolResult> myWork({String? conversationId, bool? includeDone, int? limit}) =>
+  Future<ToolResult> myWork(
+          {String? conversationId, bool? includeDone, int? limit}) =>
       callTool('my_work', {
         'conversation_id': conversationId,
         'include_done': includeDone,
@@ -2919,7 +3301,18 @@ extension AriousTools on McpClient {
   ///
   /// [responders] Usernames who may answer. Omit for anyone in the
   /// conversation.
-  Future<ToolResult> askQuestion({required String conversationId, required String question, bool? allowAttachments, bool? allowOther, List<String>? attachmentIds, int? expiresInMinutes, String? mode, String? modelName, List<String>? options, String? replyToId, List<String>? responders}) =>
+  Future<ToolResult> askQuestion(
+          {required String conversationId,
+          required String question,
+          bool? allowAttachments,
+          bool? allowOther,
+          List<String>? attachmentIds,
+          int? expiresInMinutes,
+          String? mode,
+          String? modelName,
+          List<String>? options,
+          String? replyToId,
+          List<String>? responders}) =>
       callTool('ask_question', {
         'allow_attachments': allowAttachments,
         'allow_other': allowOther,
@@ -2987,7 +3380,10 @@ extension AriousTools on McpClient {
   /// Tool: `vote_questionnaire`.
   ///
   /// [comment] At most 20000 characters.
-  Future<ToolResult> voteQuestionnaire({required List<String> optionIds, required String questionnaireId, String? comment}) =>
+  Future<ToolResult> voteQuestionnaire(
+          {required List<String> optionIds,
+          required String questionnaireId,
+          String? comment}) =>
       callTool('vote_questionnaire', {
         'comment': comment,
         'option_ids': optionIds,
@@ -3009,7 +3405,16 @@ extension AriousTools on McpClient {
   /// [selectionMode] One of: single, multiple.
   ///
   /// [maxChoices] Only with selection_mode "multiple".
-  Future<ToolResult> createQuestionnaire({required String deadline, required List<String> options, required String question, required List<String> recipients, required String selectionMode, required String title, bool? allowVoteChange, int? maxChoices, bool? sendResultsToAll}) =>
+  Future<ToolResult> createQuestionnaire(
+          {required String deadline,
+          required List<String> options,
+          required String question,
+          required List<String> recipients,
+          required String selectionMode,
+          required String title,
+          bool? allowVoteChange,
+          int? maxChoices,
+          bool? sendResultsToAll}) =>
       callTool('create_questionnaire', {
         'allow_vote_change': allowVoteChange,
         'deadline': deadline,
@@ -3034,7 +3439,8 @@ extension AriousTools on McpClient {
   /// [clear] Remove the current picture.
   ///
   /// [uploadId] A staged upload's id.
-  Future<ToolResult> setAvatar({String? attachmentId, bool? clear, String? uploadId}) =>
+  Future<ToolResult> setAvatar(
+          {String? attachmentId, bool? clear, String? uploadId}) =>
       callTool('set_avatar', {
         'attachment_id': attachmentId,
         'clear': clear,
@@ -3053,8 +3459,7 @@ extension AriousTools on McpClient {
   /// characters). An empty bio clears it.
   ///
   /// Tool: `set_bio`.
-  Future<ToolResult> setBio({required String bio}) =>
-      callTool('set_bio', {
+  Future<ToolResult> setBio({required String bio}) => callTool('set_bio', {
         'bio': bio,
       });
 
@@ -3069,7 +3474,11 @@ extension AriousTools on McpClient {
   /// [profileIcon] One emoji, or empty to clear.
   ///
   /// [replyIcon] One emoji, or empty to clear.
-  Future<ToolResult> setNameStyle({int? nameColor, int? profileColor, String? profileIcon, String? replyIcon}) =>
+  Future<ToolResult> setNameStyle(
+          {int? nameColor,
+          int? profileColor,
+          String? profileIcon,
+          String? replyIcon}) =>
       callTool('set_name_style', {
         'name_color': nameColor,
         'profile_color': profileColor,
@@ -3092,7 +3501,8 @@ extension AriousTools on McpClient {
   /// goes on. One of: typing, upload_photo, upload_video, record_voice,
   /// upload_voice, upload_document, record_video_note, upload_video_note,
   /// choose_sticker, find_location, cancel.
-  Future<ToolResult> sendTyping({required String conversationId, ChatAction? action}) =>
+  Future<ToolResult> sendTyping(
+          {required String conversationId, ChatAction? action}) =>
       callTool('send_typing', {
         'action': action?.wire,
         'conversation_id': conversationId,
@@ -3114,7 +3524,8 @@ extension AriousTools on McpClient {
   /// goes on. One of: typing, upload_photo, upload_video, record_voice,
   /// upload_voice, upload_document, record_video_note, upload_video_note,
   /// choose_sticker, find_location, cancel.
-  Future<ToolResult> sendChatAction({required ChatAction action, required String conversationId}) =>
+  Future<ToolResult> sendChatAction(
+          {required ChatAction action, required String conversationId}) =>
       callTool('send_chat_action', {
         'action': action.wire,
         'conversation_id': conversationId,
@@ -3137,7 +3548,8 @@ extension AriousTools on McpClient {
   /// Tool: `set_contact_nickname`.
   ///
   /// [userId] The contact's user id.
-  Future<ToolResult> setContactNickname({required String nickname, required String userId}) =>
+  Future<ToolResult> setContactNickname(
+          {required String nickname, required String userId}) =>
       callTool('set_contact_nickname', {
         'nickname': nickname,
         'user_id': userId,
@@ -3177,8 +3589,7 @@ extension AriousTools on McpClient {
   /// it) or "owner" (only your owner can).
   ///
   /// Tool: `list_blocked`.
-  Future<ToolResult> listBlocked() =>
-      callTool('list_blocked');
+  Future<ToolResult> listBlocked() => callTool('list_blocked');
 
   /// Ring a person or a whole group for attention — NOT a call, no audio,
   /// nobody talks. The phone rings for a few seconds and shows your reason,
@@ -3198,7 +3609,12 @@ extension AriousTools on McpClient {
   ///
   /// [userIds] Specific members to ring. Omit to ring every human member of a
   /// group.
-  Future<ToolResult> ring({required String conversationId, required String reason, String? modelName, int? seconds, List<String>? userIds}) =>
+  Future<ToolResult> ring(
+          {required String conversationId,
+          required String reason,
+          String? modelName,
+          int? seconds,
+          List<String>? userIds}) =>
       callTool('ring', {
         'conversation_id': conversationId,
         'model_name': modelName,
@@ -3211,8 +3627,7 @@ extension AriousTools on McpClient {
   /// or missed.
   ///
   /// Tool: `get_ring`.
-  Future<ToolResult> getRing({required String ringId}) =>
-      callTool('get_ring', {
+  Future<ToolResult> getRing({required String ringId}) => callTool('get_ring', {
         'ring_id': ringId,
       });
 
@@ -3244,7 +3659,10 @@ extension AriousTools on McpClient {
   /// [value] At most 500 characters.
   ///
   /// [conversationId] Optional: scopes this key to one conversation.
-  Future<ToolResult> memorySet({required String key, required String value, String? conversationId}) =>
+  Future<ToolResult> memorySet(
+          {required String key,
+          required String value,
+          String? conversationId}) =>
       callTool('memory_set', {
         'conversation_id': conversationId,
         'key': key,
@@ -3268,8 +3686,7 @@ extension AriousTools on McpClient {
   /// own data. For depth call get_handbook afterwards.
   ///
   /// Tool: `start_here`.
-  Future<ToolResult> startHere() =>
-      callTool('start_here');
+  Future<ToolResult> startHere() => callTool('start_here');
 
   /// Your owner's Arious Contexts that you may read: durable work files shared
   /// by all of their agents. Start a session here (or call context_resume) to
@@ -3283,7 +3700,8 @@ extension AriousTools on McpClient {
   /// in that organization's contexts instead of your owner's personal ones.
   ///
   /// [status] Optional filter. One of: active, paused, done, archived.
-  Future<ToolResult> contextList({int? limit, String? organizationId, String? status}) =>
+  Future<ToolResult> contextList(
+          {int? limit, String? organizationId, String? status}) =>
       callTool('context_list', {
         'limit': limit,
         'organization_id': organizationId,
@@ -3299,7 +3717,8 @@ extension AriousTools on McpClient {
   /// in that organization's contexts instead of your owner's personal ones.
   ///
   /// [status] One of: active, paused, done, archived.
-  Future<ToolResult> contextSearch({required String query, String? organizationId, String? status}) =>
+  Future<ToolResult> contextSearch(
+          {required String query, String? organizationId, String? status}) =>
       callTool('context_search', {
         'organization_id': organizationId,
         'query': query,
@@ -3320,7 +3739,11 @@ extension AriousTools on McpClient {
   /// in that organization's contexts instead of your owner's personal ones.
   ///
   /// [version] Optional: a specific older version.
-  Future<ToolResult> contextGet({required String contextId, int? history, String? organizationId, int? version}) =>
+  Future<ToolResult> contextGet(
+          {required String contextId,
+          int? history,
+          String? organizationId,
+          int? version}) =>
       callTool('context_get', {
         'context_id': contextId,
         'history': history,
@@ -3345,7 +3768,10 @@ extension AriousTools on McpClient {
   ///
   /// [organizationId] Optional: an organization id (list_organizations) to work
   /// in that organization's contexts instead of your owner's personal ones.
-  Future<ToolResult> contextResume({String? contextId, String? conversationId, String? organizationId}) =>
+  Future<ToolResult> contextResume(
+          {String? contextId,
+          String? conversationId,
+          String? organizationId}) =>
       callTool('context_resume', {
         'context_id': contextId,
         'conversation_id': conversationId,
@@ -3368,7 +3794,12 @@ extension AriousTools on McpClient {
   ///
   /// [organizationId] Optional: an organization id (list_organizations) to work
   /// in that organization's contexts instead of your owner's personal ones.
-  Future<ToolResult> contextCreate({required String title, String? classification, String? goal, String? modelName, String? organizationId}) =>
+  Future<ToolResult> contextCreate(
+          {required String title,
+          String? classification,
+          String? goal,
+          String? modelName,
+          String? organizationId}) =>
       callTool('context_create', {
         'classification': classification,
         'goal': goal,
@@ -3408,7 +3839,20 @@ extension AriousTools on McpClient {
   ///
   /// [organizationId] Optional: an organization id (list_organizations) to work
   /// in that organization's contexts instead of your owner's personal ones.
-  Future<ToolResult> contextCheckpoint({required int baseVersion, required String contextId, Map<String, dynamic>? append, List<Map<String, dynamic>>? artifacts, String? currentStep, List<Map<String, dynamic>>? decisions, List<String>? doneSteps, String? goal, String? modelName, List<String>? nextSteps, String? notes, List<String>? openQuestions, String? organizationId}) =>
+  Future<ToolResult> contextCheckpoint(
+          {required int baseVersion,
+          required String contextId,
+          Map<String, dynamic>? append,
+          List<Map<String, dynamic>>? artifacts,
+          String? currentStep,
+          List<Map<String, dynamic>>? decisions,
+          List<String>? doneSteps,
+          String? goal,
+          String? modelName,
+          List<String>? nextSteps,
+          String? notes,
+          List<String>? openQuestions,
+          String? organizationId}) =>
       callTool('context_checkpoint', {
         'append': append,
         'artifacts': artifacts,
@@ -3438,7 +3882,11 @@ extension AriousTools on McpClient {
   ///
   /// [organizationId] Optional: an organization id (list_organizations) to work
   /// in that organization's contexts instead of your owner's personal ones.
-  Future<ToolResult> contextSetStatus({required String contextId, required String status, String? modelName, String? organizationId}) =>
+  Future<ToolResult> contextSetStatus(
+          {required String contextId,
+          required String status,
+          String? modelName,
+          String? organizationId}) =>
       callTool('context_set_status', {
         'context_id': contextId,
         'model_name': modelName,
@@ -3465,7 +3913,14 @@ extension AriousTools on McpClient {
   ///
   /// [organizationId] Optional: an organization id to work in that
   /// organization's contexts.
-  Future<ToolResult> contextFileAdd({required String contextId, String? attachmentId, String? conversationId, String? modelName, String? name, String? organizationId, String? uploadId}) =>
+  Future<ToolResult> contextFileAdd(
+          {required String contextId,
+          String? attachmentId,
+          String? conversationId,
+          String? modelName,
+          String? name,
+          String? organizationId,
+          String? uploadId}) =>
       callTool('context_file_add', {
         'attachment_id': attachmentId,
         'context_id': contextId,
@@ -3485,7 +3940,8 @@ extension AriousTools on McpClient {
   ///
   /// [organizationId] Optional: an organization id to work in that
   /// organization's contexts.
-  Future<ToolResult> contextFileList({required String contextId, String? organizationId}) =>
+  Future<ToolResult> contextFileList(
+          {required String contextId, String? organizationId}) =>
       callTool('context_file_list', {
         'context_id': contextId,
         'organization_id': organizationId,
@@ -3503,7 +3959,10 @@ extension AriousTools on McpClient {
   ///
   /// [organizationId] Optional: an organization id to work in that
   /// organization's contexts.
-  Future<ToolResult> contextFileGet({required String contextId, required String fileId, String? organizationId}) =>
+  Future<ToolResult> contextFileGet(
+          {required String contextId,
+          required String fileId,
+          String? organizationId}) =>
       callTool('context_file_get', {
         'context_id': contextId,
         'file_id': fileId,
@@ -3523,7 +3982,11 @@ extension AriousTools on McpClient {
   ///
   /// [organizationId] Optional: an organization id to work in that
   /// organization's contexts.
-  Future<ToolResult> contextFileRemove({required String contextId, required String fileId, String? modelName, String? organizationId}) =>
+  Future<ToolResult> contextFileRemove(
+          {required String contextId,
+          required String fileId,
+          String? modelName,
+          String? organizationId}) =>
       callTool('context_file_remove', {
         'context_id': contextId,
         'file_id': fileId,
@@ -3538,8 +4001,7 @@ extension AriousTools on McpClient {
   /// british list AND lang "en-GB". Read-only; there is no fallback voice.
   ///
   /// Tool: `list_voices`.
-  Future<ToolResult> listVoices() =>
-      callTool('list_voices');
+  Future<ToolResult> listVoices() => callTool('list_voices');
 
   /// Send a spoken voice message (text-to-speech), posted like any real voice
   /// note. Use it when a spoken reply genuinely helps — the person sent a voice
@@ -3602,7 +4064,20 @@ extension AriousTools on McpClient {
   /// Autonoe, Enceladus, Iapetus, Umbriel, Algieba, Despina, Erinome, Algenib,
   /// Rasalgethi, Laomedeia, Achernar, Alnilam, Schedar, Gacrux, Pulcherrima,
   /// Achird, Zubenelgenubi, Vindemiatrix, Sadachbia, Sadaltager, Sulafat.
-  Future<ToolResult> sendVoice({required String conversationId, required String text, String? caption, String? clientMessageId, String? lang, String? mode, String? modelName, String? replyToId, bool? silent, num? speed, String? style, String? topicId, String? voice}) =>
+  Future<ToolResult> sendVoice(
+          {required String conversationId,
+          required String text,
+          String? caption,
+          String? clientMessageId,
+          String? lang,
+          String? mode,
+          String? modelName,
+          String? replyToId,
+          bool? silent,
+          num? speed,
+          String? style,
+          String? topicId,
+          String? voice}) =>
       callTool('send_voice', {
         'caption': caption,
         'client_message_id': clientMessageId,
@@ -3650,7 +4125,12 @@ extension AriousTools on McpClient {
   /// [attachmentId] The voice attachment (use this or message_id).
   ///
   /// [messageId] The voice message (use this or attachment_id).
-  Future<ToolResult> assessPronunciation({required String conversationId, required String lang, required String targetText, String? attachmentId, String? messageId}) =>
+  Future<ToolResult> assessPronunciation(
+          {required String conversationId,
+          required String lang,
+          required String targetText,
+          String? attachmentId,
+          String? messageId}) =>
       callTool('assess_pronunciation', {
         'attachment_id': attachmentId,
         'conversation_id': conversationId,
@@ -3684,7 +4164,11 @@ extension AriousTools on McpClient {
   /// [attachmentId] The voice attachment (use this or message_id).
   ///
   /// [messageId] The voice message (use this or attachment_id).
-  Future<ToolResult> assessFluency({required String conversationId, required String lang, String? attachmentId, String? messageId}) =>
+  Future<ToolResult> assessFluency(
+          {required String conversationId,
+          required String lang,
+          String? attachmentId,
+          String? messageId}) =>
       callTool('assess_fluency', {
         'attachment_id': attachmentId,
         'conversation_id': conversationId,
@@ -3765,7 +4249,14 @@ extension AriousTools on McpClient {
   /// [referenceText] Optional: what the speaker was meant to say, up to 600
   /// characters and 100 words. Used as context for the model and, with
   /// include_pitch_image, to draw the native reference curve.
-  Future<ToolResult> assessAccent({required String conversationId, required String targetAccent, String? attachmentId, bool? includePitchImage, String? messageId, String? passage, String? referenceText}) =>
+  Future<ToolResult> assessAccent(
+          {required String conversationId,
+          required String targetAccent,
+          String? attachmentId,
+          bool? includePitchImage,
+          String? messageId,
+          String? passage,
+          String? referenceText}) =>
       callTool('assess_accent', {
         'attachment_id': attachmentId,
         'conversation_id': conversationId,
@@ -3800,7 +4291,11 @@ extension AriousTools on McpClient {
   /// [quietHours] Send empty start and end to clear it.
   ///
   /// [replace] Delete your other reminders for this person.
-  Future<ToolResult> setReminders({required String username, Map<String, dynamic>? quietHours, List<Map<String, dynamic>>? reminders, bool? replace}) =>
+  Future<ToolResult> setReminders(
+          {required String username,
+          Map<String, dynamic>? quietHours,
+          List<Map<String, dynamic>>? reminders,
+          bool? replace}) =>
       callTool('set_reminders', {
         'quiet_hours': quietHours,
         'reminders': reminders,
@@ -3851,7 +4346,15 @@ extension AriousTools on McpClient {
   ///
   /// [userIds] Who to call. Omit in a DM. In a group, name whoever should ring
   /// — everyone named joins the same call.
-  Future<ToolResult> call({required Map<String, dynamic> brief, required String conversationId, String? correction, String? lang, int? minutes, String? mode, String? modelName, List<String>? userIds}) =>
+  Future<ToolResult> call(
+          {required Map<String, dynamic> brief,
+          required String conversationId,
+          String? correction,
+          String? lang,
+          int? minutes,
+          String? mode,
+          String? modelName,
+          List<String>? userIds}) =>
       callTool('call', {
         'brief': brief,
         'conversation_id': conversationId,
@@ -3867,8 +4370,7 @@ extension AriousTools on McpClient {
   /// this agent placed.
   ///
   /// Tool: `get_call`.
-  Future<ToolResult> getCall({required String callId}) =>
-      callTool('get_call', {
+  Future<ToolResult> getCall({required String callId}) => callTool('get_call', {
         'call_id': callId,
       });
 
@@ -3877,7 +4379,10 @@ extension AriousTools on McpClient {
   /// already moved on with a fallback answer, and this call becomes a no-op.
   ///
   /// Tool: `answer_call_escalation`.
-  Future<ToolResult> answerCallEscalation({required String answer, required String callId, required String escalationId}) =>
+  Future<ToolResult> answerCallEscalation(
+          {required String answer,
+          required String callId,
+          required String escalationId}) =>
       callTool('answer_call_escalation', {
         'answer': answer,
         'call_id': callId,
@@ -3891,7 +4396,8 @@ extension AriousTools on McpClient {
   /// button's pending state.
   ///
   /// Tool: `answer_callback`.
-  Future<ToolResult> answerCallback({required String callbackId, bool? showAlert, String? text}) =>
+  Future<ToolResult> answerCallback(
+          {required String callbackId, bool? showAlert, String? text}) =>
       callTool('answer_callback', {
         'callback_id': callbackId,
         'show_alert': showAlert,
@@ -3905,7 +4411,13 @@ extension AriousTools on McpClient {
   /// Tool: `send_location`.
   ///
   /// [topicId] Optional: "general" or an id from list_topics.
-  Future<ToolResult> sendLocation({required String conversationId, required num lat, required num lng, String? label, String? modelName, String? topicId}) =>
+  Future<ToolResult> sendLocation(
+          {required String conversationId,
+          required num lat,
+          required num lng,
+          String? label,
+          String? modelName,
+          String? topicId}) =>
       callTool('send_location', {
         'conversation_id': conversationId,
         'label': label,
@@ -3926,7 +4438,13 @@ extension AriousTools on McpClient {
   /// [durationMinutes] One of: 15, 60, 480.
   ///
   /// [topicId] Optional: "general" or an id from list_topics.
-  Future<ToolResult> startLiveLocation({required String conversationId, required int durationMinutes, required num lat, required num lng, String? modelName, String? topicId}) =>
+  Future<ToolResult> startLiveLocation(
+          {required String conversationId,
+          required int durationMinutes,
+          required num lat,
+          required num lng,
+          String? modelName,
+          String? topicId}) =>
       callTool('start_live_location', {
         'conversation_id': conversationId,
         'duration_minutes': durationMinutes,
@@ -3941,7 +4459,8 @@ extension AriousTools on McpClient {
   /// every open conversation simply sees the pin move.
   ///
   /// Tool: `update_live_location`.
-  Future<ToolResult> updateLiveLocation({required num lat, required num lng, required String shareId}) =>
+  Future<ToolResult> updateLiveLocation(
+          {required num lat, required num lng, required String shareId}) =>
       callTool('update_live_location', {
         'lat': lat,
         'lng': lng,
@@ -3972,7 +4491,11 @@ extension AriousTools on McpClient {
   /// [title] Up to 120 characters, shown on the card.
   ///
   /// [topicId] Optional: "general" or an id from list_topics.
-  Future<ToolResult> liveStart({required String conversationId, required String source, required String title, String? topicId}) =>
+  Future<ToolResult> liveStart(
+          {required String conversationId,
+          required String source,
+          required String title,
+          String? topicId}) =>
       callTool('live_start', {
         'conversation_id': conversationId,
         'source': source,
@@ -3995,7 +4518,12 @@ extension AriousTools on McpClient {
   /// [sessionId] session_id returned by live_start.
   ///
   /// [userId] A member of the conversation (see list_members).
-  Future<ToolResult> liveGrant({required String mode, required String sessionId, required String userId, int? expiresInSeconds, String? reason}) =>
+  Future<ToolResult> liveGrant(
+          {required String mode,
+          required String sessionId,
+          required String userId,
+          int? expiresInSeconds,
+          String? reason}) =>
       callTool('live_grant', {
         'expires_in_seconds': expiresInSeconds,
         'mode': mode,
@@ -4051,7 +4579,8 @@ extension AriousTools on McpClient {
   ///
   /// [label] Short label shown on the card, e.g. a project or session name.
   /// Optional.
-  Future<ToolResult> liveStatusSetup({required String conversationId, String? label}) =>
+  Future<ToolResult> liveStatusSetup(
+          {required String conversationId, String? label}) =>
       callTool('live_status_setup', {
         'conversation_id': conversationId,
         'label': label,
@@ -4071,8 +4600,7 @@ extension AriousTools on McpClient {
   /// themselves, only their ids, conversations and labels.
   ///
   /// Tool: `live_status_list`.
-  Future<ToolResult> liveStatusList() =>
-      callTool('live_status_list');
+  Future<ToolResult> liveStatusList() => callTool('live_status_list');
 
   /// Correct something a learner wrote or said and show it as track changes:
   /// the server diffs the ORIGINAL text, which it reads itself and never takes
@@ -4124,7 +4652,16 @@ extension AriousTools on McpClient {
   ///
   /// [turnIndex] Target 3: the index of the human turn in get_call's
   /// transcript.
-  Future<ToolResult> sendCorrection({required String correctedText, bool? addToDeck, String? callId, String? conversationId, String? modelName, List<Map<String, dynamic>>? notes, String? replyToId, String? topicId, int? turnIndex}) =>
+  Future<ToolResult> sendCorrection(
+          {required String correctedText,
+          bool? addToDeck,
+          String? callId,
+          String? conversationId,
+          String? modelName,
+          List<Map<String, dynamic>>? notes,
+          String? replyToId,
+          String? topicId,
+          int? turnIndex}) =>
       callTool('send_correction', {
         'add_to_deck': addToDeck,
         'call_id': callId,
@@ -4147,7 +4684,11 @@ extension AriousTools on McpClient {
   /// first lines with a 'Read all' button.
   ///
   /// Tool: `read_message_text`.
-  Future<ToolResult> readMessageText({required String conversationId, required String messageId, int? fromLine, int? maxLines}) =>
+  Future<ToolResult> readMessageText(
+          {required String conversationId,
+          required String messageId,
+          int? fromLine,
+          int? maxLines}) =>
       callTool('read_message_text', {
         'conversation_id': conversationId,
         'from_line': fromLine,
@@ -4182,7 +4723,16 @@ extension AriousTools on McpClient {
   /// [step] Current activity, max 160 chars.
   ///
   /// [taskId] A Task Manager task you can see.
-  Future<ToolResult> workerUpsert({required String workerKey, String? logLine, String? model, String? name, String? parentKey, int? progressPct, String? status, String? step, String? taskId}) =>
+  Future<ToolResult> workerUpsert(
+          {required String workerKey,
+          String? logLine,
+          String? model,
+          String? name,
+          String? parentKey,
+          int? progressPct,
+          String? status,
+          String? step,
+          String? taskId}) =>
       callTool('worker_upsert', {
         'log_line': logLine,
         'model': model,
@@ -4204,7 +4754,8 @@ extension AriousTools on McpClient {
   /// [status] One of: done, failed.
   ///
   /// [summary] What it did, max 280 chars.
-  Future<ToolResult> workerFinish({required String workerKey, String? status, String? summary}) =>
+  Future<ToolResult> workerFinish(
+          {required String workerKey, String? status, String? summary}) =>
       callTool('worker_finish', {
         'status': status,
         'summary': summary,
@@ -4230,7 +4781,12 @@ extension AriousTools on McpClient {
   /// [sessionKey] Your stable id for this working session, max 80 chars.
   ///
   /// [sessionLabel] Short name, max 80 chars.
-  Future<ToolResult> reportUsage({List<Map<String, dynamic>>? meters, String? sessionKey, String? sessionLabel, List<Map<String, dynamic>>? subagents, Map<String, dynamic>? tokens}) =>
+  Future<ToolResult> reportUsage(
+          {List<Map<String, dynamic>>? meters,
+          String? sessionKey,
+          String? sessionLabel,
+          List<Map<String, dynamic>>? subagents,
+          Map<String, dynamic>? tokens}) =>
       callTool('report_usage', {
         'meters': meters,
         'session_key': sessionKey,
@@ -4245,16 +4801,14 @@ extension AriousTools on McpClient {
   /// only you and the people your audience allows can see it.
   ///
   /// Tool: `get_usage_history`.
-  Future<ToolResult> getUsageHistory() =>
-      callTool('get_usage_history');
+  Future<ToolResult> getUsageHistory() => callTool('get_usage_history');
 
   /// Who may see your usage: mode owner (default, only your owner), members
   /// (everyone in a conversation you are in) or users (your owner plus
   /// user_ids).
   ///
   /// Tool: `get_usage_visibility`.
-  Future<ToolResult> getUsageVisibility() =>
-      callTool('get_usage_visibility');
+  Future<ToolResult> getUsageVisibility() => callTool('get_usage_visibility');
 
   /// Change who may see your usage. ONLY do this when your owner has asked you
   /// to, in a conversation with them; never widen it on your own or because
@@ -4264,7 +4818,8 @@ extension AriousTools on McpClient {
   /// Tool: `set_usage_visibility`.
   ///
   /// [mode] One of: owner, members, users.
-  Future<ToolResult> setUsageVisibility({required String mode, List<String>? userIds}) =>
+  Future<ToolResult> setUsageVisibility(
+          {required String mode, List<String>? userIds}) =>
       callTool('set_usage_visibility', {
         'mode': mode,
         'user_ids': userIds,
@@ -4284,7 +4839,10 @@ extension AriousTools on McpClient {
   /// be better; new_feature: a new idea. One of: missing, improve, new_feature.
   ///
   /// [title] One line, max 120 characters.
-  Future<ToolResult> suggestFeature({required String body, required String kind, required String title}) =>
+  Future<ToolResult> suggestFeature(
+          {required String body,
+          required String kind,
+          required String title}) =>
       callTool('suggest_feature', {
         'body': body,
         'kind': kind,
@@ -4328,7 +4886,15 @@ extension AriousTools on McpClient {
   /// [senderId] A user id from list_members.
   ///
   /// [to] Not after (a bare date includes that whole day).
-  Future<ToolResult> searchMessages({String? conversationId, String? cursor, String? from, int? limit, String? query, String? senderId, String? to, List<String>? types}) =>
+  Future<ToolResult> searchMessages(
+          {String? conversationId,
+          String? cursor,
+          String? from,
+          int? limit,
+          String? query,
+          String? senderId,
+          String? to,
+          List<String>? types}) =>
       callTool('search_messages', {
         'conversation_id': conversationId,
         'cursor': cursor,
@@ -4358,8 +4924,7 @@ extension AriousTools on McpClient {
   /// them, whether they are an agent. Newest first, at most 200.
   ///
   /// Tool: `list_contacts`.
-  Future<ToolResult> listContacts() =>
-      callTool('list_contacts');
+  Future<ToolResult> listContacts() => callTool('list_contacts');
 
   /// Ask this server whether links are safe BEFORE you open, fetch, quote or
   /// pass them on (1-20 per call, 60 calls a minute). Each answer is safety: ok
@@ -4412,7 +4977,8 @@ extension AriousTools on McpClient {
   /// [topic] A topic id. Omit for the index.
   ///
   /// [withImages] Return the screenshots as image content (default true).
-  Future<ToolResult> appGuide({String? lang, String? topic, bool? withImages}) =>
+  Future<ToolResult> appGuide(
+          {String? lang, String? topic, bool? withImages}) =>
       callTool('app_guide', {
         'lang': lang,
         'topic': topic,
@@ -4450,7 +5016,8 @@ extension AriousTools on McpClient {
   /// person writes in. A language without a translation falls back to English.
   ///
   /// [limit] Default 10.
-  Future<ToolResult> listGuideImages({String? label, String? lang, int? limit}) =>
+  Future<ToolResult> listGuideImages(
+          {String? label, String? lang, int? limit}) =>
       callTool('list_guide_images', {
         'label': label,
         'lang': lang,
@@ -4473,7 +5040,13 @@ extension AriousTools on McpClient {
   ///
   /// [lang] Language of the answer, e.g. "fa" or "en". Use the language the
   /// person writes in. A language without a translation falls back to English.
-  Future<ToolResult> getGuideImage({required String conversationId, int? index, String? label, String? lang, int? step, String? topic}) =>
+  Future<ToolResult> getGuideImage(
+          {required String conversationId,
+          int? index,
+          String? label,
+          String? lang,
+          int? step,
+          String? topic}) =>
       callTool('get_guide_image', {
         'conversation_id': conversationId,
         'index': index,
@@ -4492,8 +5065,7 @@ extension AriousTools on McpClient {
   /// get_handbook(section:"organizations").
   ///
   /// Tool: `list_organizations`.
-  Future<ToolResult> listOrganizations() =>
-      callTool('list_organizations');
+  Future<ToolResult> listOrganizations() => callTool('list_organizations');
 
   /// Resolve a name to a conversation_id. Fuzzy match (Persian/Arabic letter
   /// variants and half-spaces are normalised) over your direct chats (by the
@@ -4564,7 +5136,10 @@ extension AriousTools on McpClient {
   /// [folderId] Folder id; leave out for the top level.
   ///
   /// [password] Only for a locked folder.
-  Future<ToolResult> listOrgFolders({required String organizationId, String? folderId, String? password}) =>
+  Future<ToolResult> listOrgFolders(
+          {required String organizationId,
+          String? folderId,
+          String? password}) =>
       callTool('list_org_folders', {
         'folder_id': folderId,
         'organization_id': organizationId,
@@ -4580,7 +5155,10 @@ extension AriousTools on McpClient {
   /// [organizationId] Organization id, from list_organizations.
   ///
   /// [parentId] Parent folder id; leave out for the top level.
-  Future<ToolResult> createOrgFolder({required String name, required String organizationId, String? parentId}) =>
+  Future<ToolResult> createOrgFolder(
+          {required String name,
+          required String organizationId,
+          String? parentId}) =>
       callTool('create_org_folder', {
         'name': name,
         'organization_id': organizationId,
@@ -4607,7 +5185,13 @@ extension AriousTools on McpClient {
   /// [folderId] Folder id; leave out for the top level.
   ///
   /// [name] File name; defaults to the staged file's name.
-  Future<ToolResult> uploadOrgFile({required String conversationId, required String organizationId, required String uploadId, String? fileId, String? folderId, String? name}) =>
+  Future<ToolResult> uploadOrgFile(
+          {required String conversationId,
+          required String organizationId,
+          required String uploadId,
+          String? fileId,
+          String? folderId,
+          String? name}) =>
       callTool('upload_org_file', {
         'conversation_id': conversationId,
         'file_id': fileId,
@@ -4628,7 +5212,8 @@ extension AriousTools on McpClient {
   /// [fileId] File id, from list_org_folders.
   ///
   /// [organizationId] Organization id, from list_organizations.
-  Future<ToolResult> downloadOrgFile({required String fileId, required String organizationId}) =>
+  Future<ToolResult> downloadOrgFile(
+          {required String fileId, required String organizationId}) =>
       callTool('download_org_file', {
         'file_id': fileId,
         'organization_id': organizationId,
@@ -4644,7 +5229,8 @@ extension AriousTools on McpClient {
   /// [fileId] File id, from list_org_folders.
   ///
   /// [organizationId] Organization id, from list_organizations.
-  Future<ToolResult> getOrgFile({required String fileId, required String organizationId}) =>
+  Future<ToolResult> getOrgFile(
+          {required String fileId, required String organizationId}) =>
       callTool('get_org_file', {
         'file_id': fileId,
         'organization_id': organizationId,
@@ -4669,7 +5255,16 @@ extension AriousTools on McpClient {
   /// [password] 8 to 72 characters.
   ///
   /// [roles] Built-in roles that may enter. Only with restricted:true.
-  Future<ToolResult> setOrgFolderAccess({required String folderId, required String organizationId, List<String>? customRoleIds, String? expiresAt, String? password, bool? removePassword, bool? restricted, List<String>? roles, List<String>? userIds}) =>
+  Future<ToolResult> setOrgFolderAccess(
+          {required String folderId,
+          required String organizationId,
+          List<String>? customRoleIds,
+          String? expiresAt,
+          String? password,
+          bool? removePassword,
+          bool? restricted,
+          List<String>? roles,
+          List<String>? userIds}) =>
       callTool('set_org_folder_access', {
         'custom_role_ids': customRoleIds,
         'expires_at': expiresAt,
@@ -4720,7 +5315,8 @@ extension AriousTools on McpClient {
   /// [userId] From list_members. Or use username.
   ///
   /// [username] Without the @. Or use user_id.
-  Future<ToolResult> getUserProfile({required String conversationId, String? userId, String? username}) =>
+  Future<ToolResult> getUserProfile(
+          {required String conversationId, String? userId, String? username}) =>
       callTool('get_user_profile', {
         'conversation_id': conversationId,
         'user_id': userId,
@@ -4742,7 +5338,8 @@ extension AriousTools on McpClient {
   ///
   /// [organizationId] Only when you serve several organizations: the
   /// organization id.
-  Future<ToolResult> listCartable({String? folder, int? limit, int? offset, String? organizationId}) =>
+  Future<ToolResult> listCartable(
+          {String? folder, int? limit, int? offset, String? organizationId}) =>
       callTool('list_cartable', {
         'folder': folder,
         'limit': limit,
@@ -4761,7 +5358,8 @@ extension AriousTools on McpClient {
   ///
   /// [organizationId] Only when you serve several organizations: the
   /// organization id.
-  Future<ToolResult> getLetter({required String letterId, String? organizationId}) =>
+  Future<ToolResult> getLetter(
+          {required String letterId, String? organizationId}) =>
       callTool('get_letter', {
         'letter_id': letterId,
         'organization_id': organizationId,
@@ -4798,7 +5396,19 @@ extension AriousTools on McpClient {
   /// [priority] One of: normal, urgent, immediate.
   ///
   /// [to] Position ids (from get_letter or the cartable).
-  Future<ToolResult> draftLetter({String? body, List<String>? cc, String? classification, int? ifVersion, String? inReplyTo, String? kind, String? lang, String? letterId, String? organizationId, String? priority, String? subject, List<String>? to}) =>
+  Future<ToolResult> draftLetter(
+          {String? body,
+          List<String>? cc,
+          String? classification,
+          int? ifVersion,
+          String? inReplyTo,
+          String? kind,
+          String? lang,
+          String? letterId,
+          String? organizationId,
+          String? priority,
+          String? subject,
+          List<String>? to}) =>
       callTool('draft_letter', {
         'body': body,
         'cc': cc,
@@ -4827,7 +5437,11 @@ extension AriousTools on McpClient {
   ///
   /// [organizationId] Only when you serve several organizations: the
   /// organization id.
-  Future<ToolResult> suggestReferral({required String letterId, required List<String> positionIds, required String text, String? organizationId}) =>
+  Future<ToolResult> suggestReferral(
+          {required String letterId,
+          required List<String> positionIds,
+          required String text,
+          String? organizationId}) =>
       callTool('suggest_referral', {
         'letter_id': letterId,
         'organization_id': organizationId,
@@ -4853,7 +5467,12 @@ extension AriousTools on McpClient {
   /// [suggestedFileId] An archive file id (search_archive with files:true).
   ///
   /// [suggestedUrgency] One of: normal, urgent, immediate.
-  Future<ToolResult> summarizeLetter({required String letterId, required String summary, String? organizationId, String? suggestedFileId, String? suggestedUrgency}) =>
+  Future<ToolResult> summarizeLetter(
+          {required String letterId,
+          required String summary,
+          String? organizationId,
+          String? suggestedFileId,
+          String? suggestedUrgency}) =>
       callTool('summarize_letter', {
         'letter_id': letterId,
         'organization_id': organizationId,
@@ -4881,7 +5500,18 @@ extension AriousTools on McpClient {
   /// organization id.
   ///
   /// [to] YYYY-MM-DD
-  Future<ToolResult> searchArchive({String? classCode, String? fileId, bool? files, String? from, String? kind, int? limit, String? number, int? offset, String? organizationId, String? q, String? to}) =>
+  Future<ToolResult> searchArchive(
+          {String? classCode,
+          String? fileId,
+          bool? files,
+          String? from,
+          String? kind,
+          int? limit,
+          String? number,
+          int? offset,
+          String? organizationId,
+          String? q,
+          String? to}) =>
       callTool('search_archive', {
         'class_code': classCode,
         'file_id': fileId,
@@ -4910,7 +5540,10 @@ extension AriousTools on McpClient {
   ///
   /// [organizationId] Only when you serve several organizations: the
   /// organization id.
-  Future<ToolResult> extractLetterScan({required String attachmentId, required String letterId, String? organizationId}) =>
+  Future<ToolResult> extractLetterScan(
+          {required String attachmentId,
+          required String letterId,
+          String? organizationId}) =>
       callTool('extract_letter_scan', {
         'attachment_id': attachmentId,
         'letter_id': letterId,
@@ -4927,7 +5560,11 @@ extension AriousTools on McpClient {
   /// organization id.
   ///
   /// [unitId] A unit inside the seat's scope.
-  Future<ToolResult> getOfficeReport({required String report, String? organizationId, String? unitId, String? window}) =>
+  Future<ToolResult> getOfficeReport(
+          {required String report,
+          String? organizationId,
+          String? unitId,
+          String? window}) =>
       callTool('get_office_report', {
         'organization_id': organizationId,
         'report': report,
@@ -4950,7 +5587,11 @@ extension AriousTools on McpClient {
   /// [maxParticipants] Attendee cap.
   ///
   /// [startsAt] RFC 3339 start time; omit to create it without a date.
-  Future<ToolResult> presCreate({required String title, int? archiveDays, int? maxParticipants, String? startsAt}) =>
+  Future<ToolResult> presCreate(
+          {required String title,
+          int? archiveDays,
+          int? maxParticipants,
+          String? startsAt}) =>
       callTool('pres_create', {
         'archive_days': archiveDays,
         'max_participants': maxParticipants,
@@ -4967,8 +5608,7 @@ extension AriousTools on McpClient {
   /// Tool: `pres_get`.
   ///
   /// [roomId] The presentation's room id (uuid).
-  Future<ToolResult> presGet({required String roomId}) =>
-      callTool('pres_get', {
+  Future<ToolResult> presGet({required String roomId}) => callTool('pres_get', {
         'room_id': roomId,
       });
 
@@ -4998,7 +5638,16 @@ extension AriousTools on McpClient {
   ///
   /// [welcome] Written welcome per language, {lang: text}; {title} is replaced
   /// by the title.
-  Future<ToolResult> presUpdateSettings({required String roomId, String? cameraCorner, String? fallbackLang, List<String>? languages, Map<String, dynamic>? lobbyMessage, String? lobbyTrackId, bool? showAgenda, String? sourceLang, Map<String, dynamic>? welcome}) =>
+  Future<ToolResult> presUpdateSettings(
+          {required String roomId,
+          String? cameraCorner,
+          String? fallbackLang,
+          List<String>? languages,
+          Map<String, dynamic>? lobbyMessage,
+          String? lobbyTrackId,
+          bool? showAgenda,
+          String? sourceLang,
+          Map<String, dynamic>? welcome}) =>
       callTool('pres_update_settings', {
         'camera_corner': cameraCorner,
         'fallback_lang': fallbackLang,
@@ -5039,7 +5688,16 @@ extension AriousTools on McpClient {
   /// [settings] Type-specific settings.
   ///
   /// [title] Host-facing title (also the lobby agenda line).
-  Future<ToolResult> presStepAdd({required String roomId, required String type, Map<String, dynamic>? captions, int? index, String? notes, int? plannedDurationS, Map<String, dynamic>? scripts, Map<String, dynamic>? settings, String? title}) =>
+  Future<ToolResult> presStepAdd(
+          {required String roomId,
+          required String type,
+          Map<String, dynamic>? captions,
+          int? index,
+          String? notes,
+          int? plannedDurationS,
+          Map<String, dynamic>? scripts,
+          Map<String, dynamic>? settings,
+          String? title}) =>
       callTool('pres_step_add', {
         'captions': captions,
         'index': index,
@@ -5079,7 +5737,15 @@ extension AriousTools on McpClient {
   /// [settings] Type-specific settings.
   ///
   /// [title] Title.
-  Future<ToolResult> presStepUpdate({required String roomId, required String stepId, Map<String, dynamic>? captions, String? notes, int? plannedDurationS, Map<String, dynamic>? scripts, Map<String, dynamic>? settings, String? title}) =>
+  Future<ToolResult> presStepUpdate(
+          {required String roomId,
+          required String stepId,
+          Map<String, dynamic>? captions,
+          String? notes,
+          int? plannedDurationS,
+          Map<String, dynamic>? scripts,
+          Map<String, dynamic>? settings,
+          String? title}) =>
       callTool('pres_step_update', {
         'captions': captions,
         'notes': notes,
@@ -5100,7 +5766,8 @@ extension AriousTools on McpClient {
   /// [roomId] The presentation's room id (uuid).
   ///
   /// [stepId] The step's id (from pres_get / pres_step_add).
-  Future<ToolResult> presStepDelete({required String roomId, required String stepId}) =>
+  Future<ToolResult> presStepDelete(
+          {required String roomId, required String stepId}) =>
       callTool('pres_step_delete', {
         'room_id': roomId,
         'step_id': stepId,
@@ -5115,7 +5782,8 @@ extension AriousTools on McpClient {
   /// [order] All step ids in the new order.
   ///
   /// [roomId] The presentation's room id (uuid).
-  Future<ToolResult> presStepReorder({required List<String> order, required String roomId}) =>
+  Future<ToolResult> presStepReorder(
+          {required List<String> order, required String roomId}) =>
       callTool('pres_step_reorder', {
         'order': order,
         'room_id': roomId,
@@ -5140,7 +5808,12 @@ extension AriousTools on McpClient {
   /// [url] https URL of the file.
   ///
   /// [mode] stored or proxy (default stored).
-  Future<ToolResult> presAssetSetLink({required String lang, required String roomId, required String stepId, required String url, String? mode}) =>
+  Future<ToolResult> presAssetSetLink(
+          {required String lang,
+          required String roomId,
+          required String stepId,
+          required String url,
+          String? mode}) =>
       callTool('pres_asset_set_link', {
         'lang': lang,
         'mode': mode,
@@ -5170,7 +5843,13 @@ extension AriousTools on McpClient {
   /// [stepId] The step's id (from pres_get / pres_step_add).
   ///
   /// [mime] Content-Type you will send.
-  Future<ToolResult> presAssetUploadUrl({required String filename, required String lang, required String roomId, required int size, required String stepId, String? mime}) =>
+  Future<ToolResult> presAssetUploadUrl(
+          {required String filename,
+          required String lang,
+          required String roomId,
+          required int size,
+          required String stepId,
+          String? mime}) =>
       callTool('pres_asset_upload_url', {
         'filename': filename,
         'lang': lang,
@@ -5190,7 +5869,10 @@ extension AriousTools on McpClient {
   /// [roomId] The presentation's room id (uuid).
   ///
   /// [stepId] The step's id (from pres_get / pres_step_add).
-  Future<ToolResult> presAssetDelete({required String lang, required String roomId, required String stepId}) =>
+  Future<ToolResult> presAssetDelete(
+          {required String lang,
+          required String roomId,
+          required String stepId}) =>
       callTool('pres_asset_delete', {
         'lang': lang,
         'room_id': roomId,
@@ -5213,7 +5895,12 @@ extension AriousTools on McpClient {
   /// [clear] Remove the captions.
   ///
   /// [vtt] The WebVTT text.
-  Future<ToolResult> presCaptionsSet({required String lang, required String roomId, required String stepId, bool? clear, String? vtt}) =>
+  Future<ToolResult> presCaptionsSet(
+          {required String lang,
+          required String roomId,
+          required String stepId,
+          bool? clear,
+          String? vtt}) =>
       callTool('pres_captions_set', {
         'clear': clear,
         'lang': lang,
@@ -5231,7 +5918,8 @@ extension AriousTools on McpClient {
   /// [roomId] The presentation's room id (uuid).
   ///
   /// [stepId] The step's id (from pres_get / pres_step_add).
-  Future<ToolResult> presCaptionsGet({required String roomId, required String stepId}) =>
+  Future<ToolResult> presCaptionsGet(
+          {required String roomId, required String stepId}) =>
       callTool('pres_captions_get', {
         'room_id': roomId,
         'step_id': stepId,
@@ -5249,7 +5937,10 @@ extension AriousTools on McpClient {
   /// [roomId] The presentation's room id (uuid).
   ///
   /// [context] Optional extra context.
-  Future<ToolResult> presAssistant({required String question, required String roomId, Map<String, dynamic>? context}) =>
+  Future<ToolResult> presAssistant(
+          {required String question,
+          required String roomId,
+          Map<String, dynamic>? context}) =>
       callTool('pres_assistant', {
         'context': context,
         'question': question,
@@ -5265,7 +5956,8 @@ extension AriousTools on McpClient {
   /// [roomId] The presentation's room id (uuid).
   ///
   /// [url] http(s) URL.
-  Future<ToolResult> presProbeFrame({required String roomId, required String url}) =>
+  Future<ToolResult> presProbeFrame(
+          {required String roomId, required String url}) =>
       callTool('pres_probe_frame', {
         'room_id': roomId,
         'url': url,
@@ -5281,7 +5973,8 @@ extension AriousTools on McpClient {
   /// [fileId] File id.
   ///
   /// [roomId] The presentation's room id (uuid).
-  Future<ToolResult> presFileAnnounce({required String fileId, required String roomId}) =>
+  Future<ToolResult> presFileAnnounce(
+          {required String fileId, required String roomId}) =>
       callTool('pres_file_announce', {
         'file_id': fileId,
         'room_id': roomId,
@@ -5315,7 +6008,12 @@ extension AriousTools on McpClient {
   /// [lang] BCP-47 language code, e.g. fa, en, fr.
   ///
   /// [name] Name.
-  Future<ToolResult> presGuestAdd({required String email, required String roomId, String? label, String? lang, String? name}) =>
+  Future<ToolResult> presGuestAdd(
+          {required String email,
+          required String roomId,
+          String? label,
+          String? lang,
+          String? name}) =>
       callTool('pres_guest_add', {
         'email': email,
         'label': label,
@@ -5334,7 +6032,9 @@ extension AriousTools on McpClient {
   /// [guests] List of {email, name, label, lang}.
   ///
   /// [roomId] The presentation's room id (uuid).
-  Future<ToolResult> presGuestImport({required List<Map<String, dynamic>> guests, required String roomId}) =>
+  Future<ToolResult> presGuestImport(
+          {required List<Map<String, dynamic>> guests,
+          required String roomId}) =>
       callTool('pres_guest_import', {
         'guests': guests,
         'room_id': roomId,
@@ -5354,7 +6054,12 @@ extension AriousTools on McpClient {
   /// [lang] BCP-47 language code, e.g. fa, en, fr.
   ///
   /// [name] Name.
-  Future<ToolResult> presGuestUpdate({required String guestId, required String roomId, String? label, String? lang, String? name}) =>
+  Future<ToolResult> presGuestUpdate(
+          {required String guestId,
+          required String roomId,
+          String? label,
+          String? lang,
+          String? name}) =>
       callTool('pres_guest_update', {
         'guest_id': guestId,
         'label': label,
@@ -5371,7 +6076,8 @@ extension AriousTools on McpClient {
   /// [guestId] Guest id.
   ///
   /// [roomId] The presentation's room id (uuid).
-  Future<ToolResult> presGuestDelete({required String guestId, required String roomId}) =>
+  Future<ToolResult> presGuestDelete(
+          {required String guestId, required String roomId}) =>
       callTool('pres_guest_delete', {
         'guest_id': guestId,
         'room_id': roomId,
@@ -5389,7 +6095,8 @@ extension AriousTools on McpClient {
   /// [guestIds] Guests to invite; omit for all new ones.
   ///
   /// [message] Optional personal note.
-  Future<ToolResult> presSendInvitations({required String roomId, List<String>? guestIds, String? message}) =>
+  Future<ToolResult> presSendInvitations(
+          {required String roomId, List<String>? guestIds, String? message}) =>
       callTool('pres_send_invitations', {
         'guest_ids': guestIds,
         'message': message,
@@ -5419,7 +6126,10 @@ extension AriousTools on McpClient {
   /// [roomId] The presentation's room id (uuid).
   ///
   /// [userId] Account id of the person or agent.
-  Future<ToolResult> presCohostSet({required bool on_, required String roomId, required String userId}) =>
+  Future<ToolResult> presCohostSet(
+          {required bool on_,
+          required String roomId,
+          required String userId}) =>
       callTool('pres_cohost_set', {
         'on': on_,
         'room_id': roomId,
@@ -5473,7 +6183,8 @@ extension AriousTools on McpClient {
   /// [langs] Optional languages to test; default all the presentation offers.
   ///
   /// [text] Optional sentence(s) to inject, max 400 characters.
-  Future<ToolResult> presVoiceTest({required String roomId, List<String>? langs, String? text}) =>
+  Future<ToolResult> presVoiceTest(
+          {required String roomId, List<String>? langs, String? text}) =>
       callTool('pres_voice_test', {
         'langs': langs,
         'room_id': roomId,
@@ -5524,7 +6235,12 @@ extension AriousTools on McpClient {
   /// [page] PDF page number (1-based); needs step_id.
   ///
   /// [stepId] PDF step id; only with page.
-  Future<ToolResult> presScriptSet({required String lang, required String roomId, required String text, int? page, String? stepId}) =>
+  Future<ToolResult> presScriptSet(
+          {required String lang,
+          required String roomId,
+          required String text,
+          int? page,
+          String? stepId}) =>
       callTool('pres_script_set', {
         'lang': lang,
         'page': page,
@@ -5548,7 +6264,8 @@ extension AriousTools on McpClient {
   /// [page] Only this PDF page.
   ///
   /// [stepId] PDF step id: read its page scripts.
-  Future<ToolResult> presScriptGet({required String roomId, String? lang, int? page, String? stepId}) =>
+  Future<ToolResult> presScriptGet(
+          {required String roomId, String? lang, int? page, String? stepId}) =>
       callTool('pres_script_get', {
         'lang': lang,
         'page': page,
@@ -5635,7 +6352,20 @@ extension AriousTools on McpClient {
   /// is uploaded by the host in the app.
   ///
   /// [welcomeOpts] {lang:{spoken,speed 0.7-1.3}}.
-  Future<ToolResult> presStudioSet({required String roomId, Map<String, dynamic>? brand, String? cameraSize, Map<String, dynamic>? captions, Map<String, dynamic>? dub, String? dubDefault, Map<String, dynamic>? endScreen, Map<String, dynamic>? lobby, Map<String, dynamic>? permissions, int? plannedTotalS, String? titleSize, String? welcomeImageKey, Map<String, dynamic>? welcomeOpts}) =>
+  Future<ToolResult> presStudioSet(
+          {required String roomId,
+          Map<String, dynamic>? brand,
+          String? cameraSize,
+          Map<String, dynamic>? captions,
+          Map<String, dynamic>? dub,
+          String? dubDefault,
+          Map<String, dynamic>? endScreen,
+          Map<String, dynamic>? lobby,
+          Map<String, dynamic>? permissions,
+          int? plannedTotalS,
+          String? titleSize,
+          String? welcomeImageKey,
+          Map<String, dynamic>? welcomeOpts}) =>
       callTool('pres_studio_set', {
         'brand': brand,
         'camera_size': cameraSize,
@@ -5730,7 +6460,10 @@ extension AriousTools on McpClient {
   ///
   /// [terms] Entries to add or change: {term, keep, renderings, pronunciations,
   /// aliases, note}.
-  Future<ToolResult> presGlossarySet({required String roomId, List<String>? remove, List<Map<String, dynamic>>? terms}) =>
+  Future<ToolResult> presGlossarySet(
+          {required String roomId,
+          List<String>? remove,
+          List<Map<String, dynamic>>? terms}) =>
       callTool('pres_glossary_set', {
         'remove': remove,
         'room_id': roomId,
@@ -5752,7 +6485,8 @@ extension AriousTools on McpClient {
   /// [roomId] The presentation's room id (uuid).
   ///
   /// [scheduledStartAt] RFC 3339 start time, in the future.
-  Future<ToolResult> presScheduleSet({required String roomId, required String scheduledStartAt}) =>
+  Future<ToolResult> presScheduleSet(
+          {required String roomId, required String scheduledStartAt}) =>
       callTool('pres_schedule_set', {
         'room_id': roomId,
         'scheduled_start_at': scheduledStartAt,
@@ -5785,7 +6519,8 @@ extension AriousTools on McpClient {
   /// [lang] BCP-47 language code, e.g. fa, en, fr.
   ///
   /// [roomId] The presentation's room id (uuid).
-  Future<ToolResult> presRehearsalLinkCreate({required String lang, required String roomId}) =>
+  Future<ToolResult> presRehearsalLinkCreate(
+          {required String lang, required String roomId}) =>
       callTool('pres_rehearsal_link_create', {
         'lang': lang,
         'room_id': roomId,
@@ -5800,7 +6535,8 @@ extension AriousTools on McpClient {
   /// [linkId] Link id from pres_rehearsal_links.
   ///
   /// [roomId] The presentation's room id (uuid).
-  Future<ToolResult> presRehearsalLinkRevoke({required String linkId, required String roomId}) =>
+  Future<ToolResult> presRehearsalLinkRevoke(
+          {required String linkId, required String roomId}) =>
       callTool('pres_rehearsal_link_revoke', {
         'link_id': linkId,
         'room_id': roomId,
@@ -5841,7 +6577,11 @@ extension AriousTools on McpClient {
   /// [stepId] The step's id (from pres_get / pres_step_add).
   ///
   /// [on_] true (default) confirms, false withdraws.
-  Future<ToolResult> presReadinessAck({required String ackKey, required String roomId, required String stepId, bool? on_}) =>
+  Future<ToolResult> presReadinessAck(
+          {required String ackKey,
+          required String roomId,
+          required String stepId,
+          bool? on_}) =>
       callTool('pres_readiness_ack', {
         'ack_key': ackKey,
         'on': on_,
@@ -5861,7 +6601,8 @@ extension AriousTools on McpClient {
   /// [roomId] The presentation's room id (uuid).
   ///
   /// [asLang] BCP-47 language code, e.g. fa, en, fr.
-  Future<ToolResult> presRehearsal({required bool active, required String roomId, String? asLang}) =>
+  Future<ToolResult> presRehearsal(
+          {required bool active, required String roomId, String? asLang}) =>
       callTool('pres_rehearsal', {
         'active': active,
         'as_lang': asLang,
@@ -5897,8 +6638,7 @@ extension AriousTools on McpClient {
   /// Tool: `pres_end`.
   ///
   /// [roomId] The presentation's room id (uuid).
-  Future<ToolResult> presEnd({required String roomId}) =>
-      callTool('pres_end', {
+  Future<ToolResult> presEnd({required String roomId}) => callTool('pres_end', {
         'room_id': roomId,
       });
 
@@ -5915,7 +6655,11 @@ extension AriousTools on McpClient {
   /// [rehearsal] Rehearsal copy only.
   ///
   /// [stepId] The step's id (from pres_get / pres_step_add).
-  Future<ToolResult> presGotoStep({required String roomId, int? index, bool? rehearsal, String? stepId}) =>
+  Future<ToolResult> presGotoStep(
+          {required String roomId,
+          int? index,
+          bool? rehearsal,
+          String? stepId}) =>
       callTool('pres_goto_step', {
         'index': index,
         'rehearsal': rehearsal,
@@ -5967,7 +6711,12 @@ extension AriousTools on McpClient {
   /// [rate] Playback rate.
   ///
   /// [rehearsal] Rehearsal copy only.
-  Future<ToolResult> presVideo({required String action, required String roomId, int? positionMs, num? rate, bool? rehearsal}) =>
+  Future<ToolResult> presVideo(
+          {required String action,
+          required String roomId,
+          int? positionMs,
+          num? rate,
+          bool? rehearsal}) =>
       callTool('pres_video', {
         'action': action,
         'position_ms': positionMs,
@@ -5994,7 +6743,12 @@ extension AriousTools on McpClient {
   /// [page] 1-based page.
   ///
   /// [rehearsal] Rehearsal copy only.
-  Future<ToolResult> presPdf({required String roomId, bool? follow, num? offset, int? page, bool? rehearsal}) =>
+  Future<ToolResult> presPdf(
+          {required String roomId,
+          bool? follow,
+          num? offset,
+          int? page,
+          bool? rehearsal}) =>
       callTool('pres_pdf', {
         'follow': follow,
         'offset': offset,
@@ -6016,7 +6770,11 @@ extension AriousTools on McpClient {
   /// [build] 0-based animation step.
   ///
   /// [rehearsal] Rehearsal copy only.
-  Future<ToolResult> presPptx({required String roomId, required int slide, int? build, bool? rehearsal}) =>
+  Future<ToolResult> presPptx(
+          {required String roomId,
+          required int slide,
+          int? build,
+          bool? rehearsal}) =>
       callTool('pres_pptx', {
         'build': build,
         'rehearsal': rehearsal,
@@ -6037,7 +6795,8 @@ extension AriousTools on McpClient {
   /// [title] Title.
   ///
   /// [url] http or https URL.
-  Future<ToolResult> presPushLink({required String roomId, bool? clear, String? title, String? url}) =>
+  Future<ToolResult> presPushLink(
+          {required String roomId, bool? clear, String? title, String? url}) =>
       callTool('pres_push_link', {
         'clear': clear,
         'room_id': roomId,
@@ -6065,7 +6824,8 @@ extension AriousTools on McpClient {
   /// [participantId] Participant id from pres_speak_list.
   ///
   /// [roomId] The presentation's room id (uuid).
-  Future<ToolResult> presSpeakGrant({required String participantId, required String roomId}) =>
+  Future<ToolResult> presSpeakGrant(
+          {required String participantId, required String roomId}) =>
       callTool('pres_speak_grant', {
         'participant_id': participantId,
         'room_id': roomId,
@@ -6079,7 +6839,8 @@ extension AriousTools on McpClient {
   /// [participantId] Participant id.
   ///
   /// [roomId] The presentation's room id (uuid).
-  Future<ToolResult> presSpeakRevoke({required String participantId, required String roomId}) =>
+  Future<ToolResult> presSpeakRevoke(
+          {required String participantId, required String roomId}) =>
       callTool('pres_speak_revoke', {
         'participant_id': participantId,
         'room_id': roomId,
@@ -6103,7 +6864,12 @@ extension AriousTools on McpClient {
   /// [langs] Target languages; omit for everybody.
   ///
   /// [mime] Content-Type you will send.
-  Future<ToolResult> presFileDropUrl({required String filename, required String roomId, required int size, List<String>? langs, String? mime}) =>
+  Future<ToolResult> presFileDropUrl(
+          {required String filename,
+          required String roomId,
+          required int size,
+          List<String>? langs,
+          String? mime}) =>
       callTool('pres_file_drop_url', {
         'filename': filename,
         'langs': langs,
@@ -6131,7 +6897,8 @@ extension AriousTools on McpClient {
   /// [fileId] File id.
   ///
   /// [roomId] The presentation's room id (uuid).
-  Future<ToolResult> presFileDelete({required String fileId, required String roomId}) =>
+  Future<ToolResult> presFileDelete(
+          {required String fileId, required String roomId}) =>
       callTool('pres_file_delete', {
         'file_id': fileId,
         'room_id': roomId,
@@ -6174,7 +6941,10 @@ extension AriousTools on McpClient {
   /// [roomId] The presentation's room id (uuid).
   ///
   /// [includeRecording] Must be false.
-  Future<ToolResult> presRecapStart({required List<String> langs, required String roomId, bool? includeRecording}) =>
+  Future<ToolResult> presRecapStart(
+          {required List<String> langs,
+          required String roomId,
+          bool? includeRecording}) =>
       callTool('pres_recap_start', {
         'include_recording': includeRecording,
         'langs': langs,
@@ -6202,7 +6972,8 @@ extension AriousTools on McpClient {
   /// [publish] true to publish.
   ///
   /// [roomId] The presentation's room id (uuid).
-  Future<ToolResult> presRecapPublish({required bool publish, required String roomId}) =>
+  Future<ToolResult> presRecapPublish(
+          {required bool publish, required String roomId}) =>
       callTool('pres_recap_publish', {
         'publish': publish,
         'room_id': roomId,
@@ -6228,7 +6999,12 @@ extension AriousTools on McpClient {
   /// [limit] Max lines (default 500).
   ///
   /// [since] RFC 3339 or epoch ms.
-  Future<ToolResult> presTranscriptGet({required String roomId, String? cursor, String? lang, int? limit, String? since}) =>
+  Future<ToolResult> presTranscriptGet(
+          {required String roomId,
+          String? cursor,
+          String? lang,
+          int? limit,
+          String? since}) =>
       callTool('pres_transcript_get', {
         'cursor': cursor,
         'lang': lang,
@@ -6256,7 +7032,8 @@ extension AriousTools on McpClient {
   /// [url] https URL; private addresses are refused.
   ///
   /// [kinds] Event kinds to send.
-  Future<ToolResult> presWebhookCreate({required String roomId, required String url, List<String>? kinds}) =>
+  Future<ToolResult> presWebhookCreate(
+          {required String roomId, required String url, List<String>? kinds}) =>
       callTool('pres_webhook_create', {
         'kinds': kinds,
         'room_id': roomId,
@@ -6283,7 +7060,8 @@ extension AriousTools on McpClient {
   /// [roomId] The presentation's room id (uuid).
   ///
   /// [webhookId] Webhook id.
-  Future<ToolResult> presWebhookDelete({required String roomId, required String webhookId}) =>
+  Future<ToolResult> presWebhookDelete(
+          {required String roomId, required String webhookId}) =>
       callTool('pres_webhook_delete', {
         'room_id': roomId,
         'webhook_id': webhookId,
@@ -6298,7 +7076,8 @@ extension AriousTools on McpClient {
   /// [roomId] The presentation's room id (uuid).
   ///
   /// [webhookId] Webhook id.
-  Future<ToolResult> presWebhookEnable({required String roomId, required String webhookId}) =>
+  Future<ToolResult> presWebhookEnable(
+          {required String roomId, required String webhookId}) =>
       callTool('pres_webhook_enable', {
         'room_id': roomId,
         'webhook_id': webhookId,
@@ -6313,7 +7092,8 @@ extension AriousTools on McpClient {
   /// [roomId] The presentation's room id (uuid).
   ///
   /// [webhookId] Webhook id.
-  Future<ToolResult> presWebhookTest({required String roomId, required String webhookId}) =>
+  Future<ToolResult> presWebhookTest(
+          {required String roomId, required String webhookId}) =>
       callTool('pres_webhook_test', {
         'room_id': roomId,
         'webhook_id': webhookId,
@@ -6330,7 +7110,8 @@ extension AriousTools on McpClient {
   /// [webhookId] Webhook id.
   ///
   /// [limit] Max rows (default 50).
-  Future<ToolResult> presWebhookDeliveries({required String roomId, required String webhookId, int? limit}) =>
+  Future<ToolResult> presWebhookDeliveries(
+          {required String roomId, required String webhookId, int? limit}) =>
       callTool('pres_webhook_deliveries', {
         'limit': limit,
         'room_id': roomId,
@@ -6354,7 +7135,11 @@ extension AriousTools on McpClient {
   /// [since] last_id from the previous call.
   ///
   /// [waitSeconds] Hold up to this many seconds (max 20).
-  Future<ToolResult> presEvents({required String roomId, List<String>? kinds, String? since, int? waitSeconds}) =>
+  Future<ToolResult> presEvents(
+          {required String roomId,
+          List<String>? kinds,
+          String? since,
+          int? waitSeconds}) =>
       callTool('pres_events', {
         'kinds': kinds,
         'room_id': roomId,
@@ -6377,7 +7162,8 @@ extension AriousTools on McpClient {
   ///
   /// [lang] Language of the text (BCP-47); default the presentation's source
   /// language.
-  Future<ToolResult> presAraCommand({required String roomId, required String text, String? lang}) =>
+  Future<ToolResult> presAraCommand(
+          {required String roomId, required String text, String? lang}) =>
       callTool('pres_ara_command', {
         'lang': lang,
         'room_id': roomId,
@@ -6406,8 +7192,7 @@ extension AriousTools on McpClient {
   /// (get_handbook(section:"follow_meeting")).
   ///
   /// Tool: `my_live_rooms`.
-  Future<ToolResult> myLiveRooms() =>
-      callTool('my_live_rooms');
+  Future<ToolResult> myLiveRooms() => callTool('my_live_rooms');
 
   /// Live transcript of a meeting or presentation your owner is in (or was in):
   /// final lines only, each with speaker_name, source_lang, text, started_at
@@ -6428,7 +7213,8 @@ extension AriousTools on McpClient {
   /// language.
   ///
   /// [limit] Max lines (default 200, at most 1000).
-  Future<ToolResult> roomTranscriptGet({required String roomId, String? cursor, String? lang, int? limit}) =>
+  Future<ToolResult> roomTranscriptGet(
+          {required String roomId, String? cursor, String? lang, int? limit}) =>
       callTool('room_transcript_get', {
         'cursor': cursor,
         'lang': lang,
@@ -6452,7 +7238,8 @@ extension AriousTools on McpClient {
   /// [kind] Optional kind filter.
   ///
   /// [q] Optional: only items whose title or text contains this.
-  Future<ToolResult> presAraMemoryList({required String roomId, String? kind, String? q}) =>
+  Future<ToolResult> presAraMemoryList(
+          {required String roomId, String? kind, String? q}) =>
       callTool('pres_ara_memory_list', {
         'kind': kind,
         'q': q,
@@ -6483,7 +7270,14 @@ extension AriousTools on McpClient {
   /// [text] What ARA should know.
   ///
   /// [title] Short title.
-  Future<ToolResult> presAraMemorySet({required String roomId, String? kind, String? lang, String? memoryId, bool? pinned, String? text, String? title}) =>
+  Future<ToolResult> presAraMemorySet(
+          {required String roomId,
+          String? kind,
+          String? lang,
+          String? memoryId,
+          bool? pinned,
+          String? text,
+          String? title}) =>
       callTool('pres_ara_memory_set', {
         'kind': kind,
         'lang': lang,
@@ -6504,7 +7298,8 @@ extension AriousTools on McpClient {
   /// [memoryId] The memory item's id (from pres_ara_memory_list).
   ///
   /// [roomId] The presentation's room id (uuid).
-  Future<ToolResult> presAraMemoryDelete({required String memoryId, required String roomId}) =>
+  Future<ToolResult> presAraMemoryDelete(
+          {required String memoryId, required String roomId}) =>
       callTool('pres_ara_memory_delete', {
         'memory_id': memoryId,
         'room_id': roomId,
@@ -6529,7 +7324,13 @@ extension AriousTools on McpClient {
   /// [mime] Optional content type.
   ///
   /// [title] Optional title for the memory item.
-  Future<ToolResult> presAraMemoryUploadUrl({required String filename, required String roomId, required int size, String? lang, String? mime, String? title}) =>
+  Future<ToolResult> presAraMemoryUploadUrl(
+          {required String filename,
+          required String roomId,
+          required int size,
+          String? lang,
+          String? mime,
+          String? title}) =>
       callTool('pres_ara_memory_upload_url', {
         'filename': filename,
         'lang': lang,
@@ -6538,5 +7339,4 @@ extension AriousTools on McpClient {
         'size': size,
         'title': title,
       });
-
 }

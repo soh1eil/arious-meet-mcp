@@ -30,7 +30,7 @@ const DefaultURL = "https://api.ariousmeet.com/v1/mcp"
 const (
 	protocolVersion = "2025-06-18"
 	sdkName         = "arious-meet-mcp-go"
-	sdkVersion      = "0.5.0"
+	sdkVersion      = "0.6.0"
 )
 
 // ToolMeta is the retry-relevant annotation set of one tool.
@@ -492,7 +492,11 @@ func (c *Client) CallTool(ctx context.Context, name string, args map[string]any)
 		if !out.IsError || attempt >= c.maxRetries || !strings.Contains(out.Text, "calling too fast") {
 			break
 		}
-		if err := sleep(ctx, 10*c.delay(attempt, -1)); err != nil {
+		wait := 10 * c.delay(attempt, -1)
+		if s, ok := out.Structured["retry_after"].(float64); ok && s >= 0 {
+			wait = c.delay(attempt, s)
+		}
+		if err := sleep(ctx, wait); err != nil {
 			return nil, err
 		}
 	}

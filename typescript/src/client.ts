@@ -21,7 +21,7 @@ import {
 
 export const DEFAULT_URL = "https://api.ariousmeet.com/v1/mcp";
 const PROTOCOL_VERSION = "2025-06-18";
-const SDK = "arious-meet-mcp-ts/0.5.0";
+const SDK = "arious-meet-mcp-ts/0.6.0";
 
 type Json = any;
 
@@ -244,7 +244,7 @@ export class AriousClient extends GeneratedTools {
     const result = await this.rpc("initialize", {
       protocolVersion: PROTOCOL_VERSION,
       capabilities: {},
-      clientInfo: { name: "arious-meet-mcp-ts", version: "0.5.0" },
+      clientInfo: { name: "arious-meet-mcp-ts", version: "0.6.0" },
     });
     this.serverInfo = result?.serverInfo ?? {};
     await this.post({ jsonrpc: "2.0", method: "notifications/initialized" }, () => true);
@@ -328,7 +328,11 @@ export class AriousClient extends GeneratedTools {
       res = toToolResult(result);
       // The server's call budget answers a tool error, not HTTP 429. Nothing ran.
       if (!res.isError || attempt >= this.maxRetries || !res.text.includes("calling too fast")) break;
-      await sleep(10 * this.delay(attempt, null), opts.signal);
+      const hint = res.structured?.retry_after;
+      await sleep(
+        typeof hint === "number" && hint >= 0 ? Math.min(hint, 60) * 1000 : 10 * this.delay(attempt, null),
+        opts.signal,
+      );
     }
     if (res.isError && this.throwOnToolError) {
       if (isCheckpointConflict(res.structured)) {

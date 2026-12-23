@@ -425,7 +425,11 @@ impl Client {
             if !refused {
                 break;
             }
-            tokio::time::sleep(self.delay(attempt, None) * 10).await;
+            let wait = match res["structuredContent"]["retry_after"].as_u64() {
+                Some(secs) => Duration::from_secs(secs.min(60)),
+                None => self.delay(attempt, None) * 10,
+            };
+            tokio::time::sleep(wait).await;
             res = self.rpc("tools/call", params.clone(), safe).await?;
         }
         let content: Vec<Value> = res

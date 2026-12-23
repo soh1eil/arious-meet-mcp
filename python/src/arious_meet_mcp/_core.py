@@ -15,7 +15,7 @@ from ._types import ToolResult
 DEFAULT_URL = "https://api.ariousmeet.com/v1/mcp"
 PROTOCOL_VERSION = "2025-06-18"
 SDK_NAME = "arious-meet-mcp-python"
-SDK_VERSION = "0.5.0"
+SDK_VERSION = "0.6.0"
 
 
 # Tools that analyse a recording. The server gives them up to about three minutes,
@@ -136,6 +136,15 @@ def is_call_budget_refusal(result: Any) -> bool:
         return False
     blocks = result.get("content") or []
     return any("calling too fast" in str(b.get("text", "")) for b in blocks if isinstance(b, dict))
+
+
+def budget_retry_after(result: Any) -> float | None:
+    """The wait, in seconds, a call budget refusal asks for; None if it says none."""
+    data = result.get("structuredContent") if isinstance(result, dict) else None
+    value = data.get("retry_after") if isinstance(data, dict) else None
+    if isinstance(value, (int, float)) and value >= 0:
+        return min(float(value), 60.0)
+    return None
 
 
 def prepare_args(cfg: Config, name: str, args: dict[str, Any]) -> dict[str, Any]:

@@ -815,8 +815,11 @@ class Handler(BaseHTTPRequestHandler):
                 if S.fail_count < 0 or n < S.fail_count:
                     if mode == "toofast":
                         # The server's own limit: a tool error, not an HTTP status.
-                        return self._rpc(rid, result=tool_error(
-                            "this agent is calling too fast \u2014 slow down"))
+                        out = tool_error("this agent is calling too fast \u2014 slow down")
+                        if n == 0:
+                            # Newer servers say how long to wait.
+                            out["structuredContent"] = {"limit": "agent", "per_minute": 120, "retry_after": 0}
+                        return self._rpc(rid, result=out)
                     if mode == "ratelimit":
                         return self._send(429, {"error": "too many requests"},
                                           extra={"Retry-After": "0"})

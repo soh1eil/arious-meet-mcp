@@ -7,6 +7,10 @@
 - Prompts: `listPrompts()` and `getPrompt(name, arguments)`.
 - Example `example/resume_context.dart`; README section on Arious Context.
 
+## 0.6.0 (not released)
+
+- When the server's call budget refusal says how long to wait (`retry_after`), that wait is used (60 seconds at most).
+
 ## 0.5.0 (2026-12-23)
 
 - Catalogue regenerated: 278 tools (was 143). New areas include presentations (`pres_*`), boards, live sessions, courses, flashcard decks, vocabulary, assessments, wake-ups and reminders, context files, playlists and corrections.

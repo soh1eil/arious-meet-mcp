@@ -205,7 +205,8 @@ class Client(LearningMixin, ToolsMixin):
             )
             if attempt >= self._cfg.max_retries or not core.is_call_budget_refusal(result):
                 break
-            time.sleep(10 * core.delay_for(self._cfg, attempt, None))
+            hint = core.budget_retry_after(result)
+            time.sleep(10 * core.delay_for(self._cfg, attempt, None) if hint is None else hint)
             attempt += 1
         return core.finish_tool_result(self._cfg, result)
 

@@ -12,7 +12,7 @@ import 'tools.g.dart' show toolTraits;
 
 const String defaultBaseUrl = 'https://api.ariousmeet.com/v1/mcp';
 const String protocolVersion = '2025-06-18';
-const String sdkVersion = '0.5.0';
+const String sdkVersion = '0.6.0';
 
 /// The decoded result of a `tools/call`.
 class ToolResult {
@@ -228,7 +228,11 @@ class McpClient {
             res['isError'] == true &&
             '${res['content']}'.contains('calling too fast');
         attempt++) {
-      await Future<void>.delayed(_delay(attempt, null) * 10);
+      final data = res['structuredContent'];
+      final hint = data is Map ? data['retry_after'] : null;
+      await Future<void>.delayed(hint is num && hint >= 0
+          ? Duration(seconds: min(hint.toInt(), 60))
+          : _delay(attempt, null) * 10);
       res = await _rpc('tools/call', {'name': name, 'arguments': args},
           retry: safe);
     }

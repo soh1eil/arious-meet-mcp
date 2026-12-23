@@ -40,7 +40,7 @@ public sealed class McpClientOptions
 public sealed partial class McpClient : IDisposable
 {
     public const string ProtocolVersion = "2025-06-18";
-    private const string SdkVersion = "0.5.0";
+    private const string SdkVersion = "0.6.0";
 
     private readonly McpClientOptions _o;
     private readonly string _token;
@@ -250,7 +250,10 @@ public sealed partial class McpClient : IDisposable
         // The server's call budget answers a tool error, not HTTP 429. Nothing ran.
         for (var attempt = 0; attempt < _o.MaxRetries && IsCallBudgetRefusal(res); attempt++)
         {
-            await Task.Delay(Delay(attempt, null) * 10, ct).ConfigureAwait(false);
+            var wait = res["structuredContent"]?["retry_after"] is JsonValue h && h.TryGetValue<double>(out var secs) && secs >= 0
+                ? TimeSpan.FromSeconds(Math.Min(secs, 60))
+                : Delay(attempt, null) * 10;
+            await Task.Delay(wait, ct).ConfigureAwait(false);
             res = await RpcAsync("tools/call", Params(), safe, ct).ConfigureAwait(false);
         }
         var content = res["content"] as JsonArray ?? [];

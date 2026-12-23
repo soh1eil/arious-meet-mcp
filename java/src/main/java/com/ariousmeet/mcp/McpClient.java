@@ -36,7 +36,7 @@ import java.util.function.Predicate;
 public final class McpClient extends ToolsBase implements AutoCloseable {
   public static final String DEFAULT_BASE_URL = "https://api.ariousmeet.com/v1/mcp";
   public static final String PROTOCOL_VERSION = "2025-06-18";
-  private static final String SDK_VERSION = "0.5.0";
+  private static final String SDK_VERSION = "0.6.0";
   static final ObjectMapper JSON = new ObjectMapper();
 
   private final String token;
@@ -305,7 +305,12 @@ public final class McpClient extends ToolsBase implements AutoCloseable {
     JsonNode res = rpc("tools/call", params, safe);
     // The server's call budget answers a tool error, not HTTP 429. Nothing ran.
     for (int attempt = 0; attempt < maxRetries && isCallBudgetRefusal(res); attempt++) {
-      if (!sleep(delay(attempt, null).multipliedBy(10))) {
+      double hint = res.path("structuredContent").path("retry_after").asDouble(-1);
+      Duration wait =
+          hint >= 0
+              ? Duration.ofSeconds((long) Math.min(hint, 60))
+              : delay(attempt, null).multipliedBy(10);
+      if (!sleep(wait)) {
         break;
       }
       res = rpc("tools/call", params, safe);
