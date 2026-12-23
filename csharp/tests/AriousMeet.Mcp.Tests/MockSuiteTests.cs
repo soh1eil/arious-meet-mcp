@@ -8,17 +8,17 @@ public class MockSuiteTests
     [Theory]
     [InlineData("json")]
     [InlineData("sse")]
-    public async Task HandshakeListsAll143Tools(string mode)
+    public async Task HandshakeListsAll278Tools(string mode)
     {
         using var m = MockServer.Start(mode);
         using var c = m.Client();
         var info = await c.InitializeAsync();
         Assert.NotNull(info["serverInfo"]);
         var tools = await c.ListToolsAsync();
-        Assert.Equal(143, tools.Count);
+        Assert.Equal(278, tools.Count);
         var names = tools.Select(t => (string)t["name"]!).ToHashSet();
         Assert.All(McpClient.ToolNames, n => Assert.Contains(n, names));
-        Assert.Equal(143, McpClient.ToolNames.Count);
+        Assert.Equal(278, McpClient.ToolNames.Count);
     }
 
     [Theory]
@@ -95,6 +95,14 @@ public class MockSuiteTests
         Assert.False((await c.WhoamiAsync()).IsError);
         var n = (await m.LogAsync()).Count(e => e!.ToJsonString().Contains("whoami", StringComparison.Ordinal));
         Assert.True(n >= 3, $"expected 2 rejected + 1 accepted, saw {n}");
+    }
+
+    [Fact]
+    public async Task CallBudgetRefusalIsRetried()
+    {
+        using var m = MockServer.Start("toofast");
+        using var c = m.Client();
+        Assert.False((await c.WhoamiAsync()).IsError);
     }
 
     [Fact]

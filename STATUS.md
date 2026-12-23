@@ -1,5 +1,9 @@
 # Arious Meet MCP SDKs: status
 
+## 0.5.0 (2026-12-23)
+
+278 tools, generated from the server's own tool registry. Mock suites passed: Python 64, TypeScript 31, Go (with -race), Java 35, Dart 44, Rust, C# 36. The "calling too fast" retry is covered in every language. The older table below records 0.3.0.
+
 Mock suite = full unit/integration suite against `mock/server.py` (json, sse, error 5xx, ratelimit 429 modes, auth, tool errors, idempotency, watch/ack, upload, Arious Context incl. conflict and redaction, start_here, prompts, platform updates and the context reminder). Live smoke = `ARIOUS_MCP_TOKEN` against the real server calling only the handshake, `prompts/list`, `whoami`, `start_here` and `context_list` (all read-only; no message is marked read, no checkpoint written).
 
 | Language | Package | Generator | Mock suite | Live smoke | Lint / format | Notes |

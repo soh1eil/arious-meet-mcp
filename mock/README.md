@@ -16,6 +16,7 @@ Any token starting with `test-` is accepted (Bearer, `X-API-Key`, or `/v1/mcp/t/
 - `json`: POST replies are `application/json`.
 - `sse`: POST replies are `text/event-stream` (`: keep-alive` comment, then one `data: {json-rpc}` event).
 - `error`: the first `--fail-count` `tools/call` requests per token return HTTP 500, then succeed.
+- `toofast`: same, but the server's own limit: a tool result with `isError` saying "calling too fast".
 - `ratelimit`: same, but HTTP 429 with `Retry-After: 0`.
 
 Override per request with header `X-Mock-Mode: json|sse|error|ratelimit`, or globally at runtime with `POST /__mock/mode {"mode":"sse","fail_count":1}` (also resets counters). `initialize`, `tools/list` and notifications never fail in error modes.

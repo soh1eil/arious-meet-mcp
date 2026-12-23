@@ -195,12 +195,18 @@ class Client(LearningMixin, ToolsMixin):
         """Call any tool by name. Raises ToolError if the server sets isError."""
         args = core.prepare_args(self._cfg, name, arguments or {})
         self._ensure_initialized()
-        result = self._rpc(
-            "tools/call",
-            {"name": name, "arguments": args},
-            retry_ok=lambda s: core.can_retry_call(name, args, s),
-            timeout=core.timeout_for(self._cfg, name),
-        )
+        attempt = 0
+        while True:
+            result = self._rpc(
+                "tools/call",
+                {"name": name, "arguments": args},
+                retry_ok=lambda s: core.can_retry_call(name, args, s),
+                timeout=core.timeout_for(self._cfg, name),
+            )
+            if attempt >= self._cfg.max_retries or not core.is_call_budget_refusal(result):
+                break
+            time.sleep(10 * core.delay_for(self._cfg, attempt, None))
+            attempt += 1
         return core.finish_tool_result(self._cfg, result)
 
     def _call_tool(self, name: str, args: dict[str, Any]) -> ToolResult:

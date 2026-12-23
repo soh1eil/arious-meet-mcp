@@ -40,7 +40,7 @@ public sealed class McpClientOptions
 public sealed partial class McpClient : IDisposable
 {
     public const string ProtocolVersion = "2025-06-18";
-    private const string SdkVersion = "0.3.0";
+    private const string SdkVersion = "0.5.0";
 
     private readonly McpClientOptions _o;
     private readonly string _token;
@@ -245,8 +245,14 @@ public sealed partial class McpClient : IDisposable
         {
             safe = true;
         }
-        var res = await RpcAsync("tools/call", new JsonObject { ["name"] = name, ["arguments"] = args }, safe, ct)
-            .ConfigureAwait(false);
+        JsonObject Params() => new() { ["name"] = name, ["arguments"] = args.DeepClone() };
+        var res = await RpcAsync("tools/call", Params(), safe, ct).ConfigureAwait(false);
+        // The server's call budget answers a tool error, not HTTP 429. Nothing ran.
+        for (var attempt = 0; attempt < _o.MaxRetries && IsCallBudgetRefusal(res); attempt++)
+        {
+            await Task.Delay(Delay(attempt, null) * 10, ct).ConfigureAwait(false);
+            res = await RpcAsync("tools/call", Params(), safe, ct).ConfigureAwait(false);
+        }
         var content = res["content"] as JsonArray ?? [];
         var text = content.OfType<JsonObject>()
             .Where(b => (string?)b["type"] == "text")
@@ -532,6 +538,11 @@ public sealed partial class McpClient : IDisposable
             attempt++;
         }
     }
+
+    private static bool IsCallBudgetRefusal(JsonNode res) =>
+        res["isError"] is JsonValue e && e.TryGetValue<bool>(out var refused) && refused
+        && res["content"] is JsonArray { Count: > 0 } c
+        && ((string?)c[0]?["text"] ?? "").Contains("calling too fast", StringComparison.Ordinal);
 
     private TimeSpan Delay(int attempt, TimeSpan? hint)
     {

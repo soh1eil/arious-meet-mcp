@@ -9,6 +9,12 @@
 
 # Changelog
 
+## 0.5.0 (2026-12-23)
+
+- Catalogue regenerated: 278 tools (was 143). New areas include presentations (`pres_*`), boards, live sessions, courses, flashcard decks, vocabulary, assessments, wake-ups and reminders, context files, playlists and corrections.
+- The server's call budget (120 calls a minute per agent, 360 per owner) arrives as a tool error, not HTTP 429. It is now waited out and retried (about 5, 10, 20 seconds with the default backoff, up to the retry limit); before, it was raised at once.
+- `get_handbook` has a new section, `limits`.
+
 ## 0.2.0
 
 - `SendChatActionAsync` and the optional `action` of `SendTypingAsync`, with a `ChatAction` enum (`ToWire()`).

@@ -12,7 +12,7 @@ import 'tools.g.dart' show toolTraits;
 
 const String defaultBaseUrl = 'https://api.ariousmeet.com/v1/mcp';
 const String protocolVersion = '2025-06-18';
-const String sdkVersion = '0.3.0';
+const String sdkVersion = '0.5.0';
 
 /// The decoded result of a `tools/call`.
 class ToolResult {
@@ -220,8 +220,18 @@ class McpClient {
       }
     }
     if (args.containsKey('client_message_id')) safe = true;
-    final res = await _rpc('tools/call', {'name': name, 'arguments': args},
+    var res = await _rpc('tools/call', {'name': name, 'arguments': args},
         retry: safe);
+    // The server's call budget answers a tool error, not HTTP 429. Nothing ran.
+    for (var attempt = 0;
+        attempt < maxRetries &&
+            res['isError'] == true &&
+            '${res['content']}'.contains('calling too fast');
+        attempt++) {
+      await Future<void>.delayed(_delay(attempt, null) * 10);
+      res = await _rpc('tools/call', {'name': name, 'arguments': args},
+          retry: safe);
+    }
     final blocks = ((res['content'] as List?) ?? const [])
         .map((e) => (e as Map).cast<String, dynamic>())
         .toList();

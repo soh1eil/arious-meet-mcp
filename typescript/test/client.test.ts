@@ -33,7 +33,7 @@ describe("client", () => {
   for (const mode of ["json", "sse"]) {
     it(`handshake, list and typed calls (${mode})`, async () => {
       const c = mk(token(), mode);
-      assert.equal((await c.listTools()).length, 143);
+      assert.equal((await c.listTools()).length, 278);
       assert.equal(c.serverInfo.name, "arious-agents");
       assert.equal((await c.whoami()).data.display_name, "Mock Agent");
       assert.equal((await c.listOrganizations()).data.organizations[0].id, "org-1");
@@ -92,6 +92,11 @@ describe("client", () => {
       mk(token(), "ratelimit", { maxRetries: 0 }).whoami(),
       (e: unknown) => e instanceof RateLimitError && e.retryAfter === 0,
     );
+  });
+
+  it("waits and retries when the server says it is calling too fast", async () => {
+    assert.equal((await mk(token(), "toofast").whoami()).data.agent_id, "agent-1");
+    await assert.rejects(mk(token(), "toofast", { maxRetries: 0 }).whoami(), /calling too fast/);
   });
 
   it("non-idempotent calls are not retried on 5xx, but are on 429", async () => {

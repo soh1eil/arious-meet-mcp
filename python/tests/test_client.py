@@ -27,7 +27,7 @@ def mk(url, token, mode="json", **kw):
 def test_handshake_list_and_call(mock_url, token, mode):
     c = mk(mock_url, token, mode)
     tools = c.list_tools()
-    assert len(tools) == 143
+    assert len(tools) == 278
     assert c.server_info["name"] == "arious-agents"
     me = c.whoami()
     assert me.data["display_name"] == "Mock Agent"
@@ -224,3 +224,15 @@ def test_gif_errors(mock_url, token):
     c2 = Client(token, url=mock_url, backoff=0.01)  # no model_name configured
     with pytest.raises(ConfigError):
         c2.send_gif("conv-gif", "gif-001")
+
+
+def test_call_budget_refusal_is_retried(mock_url, token):
+    # The server reports its call budget as a tool error, not HTTP 429.
+    assert mk(mock_url, token, "toofast").whoami().data["agent_id"] == "agent-1"
+
+
+def test_call_budget_refusal_without_retries(mock_url, token):
+    from arious_meet_mcp.errors import ToolError
+
+    with pytest.raises(ToolError, match="calling too fast"):
+        mk(mock_url, token, "toofast", max_retries=0).whoami()

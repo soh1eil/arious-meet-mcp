@@ -30,7 +30,7 @@ const DefaultURL = "https://api.ariousmeet.com/v1/mcp"
 const (
 	protocolVersion = "2025-06-18"
 	sdkName         = "arious-meet-mcp-go"
-	sdkVersion      = "0.3.0"
+	sdkVersion      = "0.5.0"
 )
 
 // ToolMeta is the retry-relevant annotation set of one tool.
@@ -424,6 +424,37 @@ func (c *Client) callStruct(ctx context.Context, name string, args any) (*ToolRe
 	return c.CallTool(ctx, name, m)
 }
 
+// callOnce sends one tools/call and reads its result.
+func (c *Client) callOnce(ctx context.Context, name string, a map[string]any) (*ToolResult, error) {
+	res, err := c.rpc(ctx, "tools/call", map[string]any{"name": name, "arguments": a},
+		func(status int) bool { return canRetryCall(name, a, status) })
+	if err != nil {
+		return nil, err
+	}
+	var raw struct {
+		Content           []map[string]any `json:"content"`
+		StructuredContent json.RawMessage  `json:"structuredContent"`
+		IsError           bool             `json:"isError"`
+	}
+	if err := json.Unmarshal(res, &raw); err != nil {
+		return nil, &ProtocolError{Message: "tools/call result is not an object"}
+	}
+	out := &ToolResult{Content: raw.Content, IsError: raw.IsError}
+	var texts []string
+	for _, b := range raw.Content {
+		if b["type"] == "text" {
+			s, _ := b["text"].(string)
+			texts = append(texts, s)
+		}
+	}
+	out.Text = strings.Join(texts, "\n")
+	if len(raw.StructuredContent) > 0 && string(raw.StructuredContent) != "null" {
+		out.rawStructured = raw.StructuredContent
+		_ = json.Unmarshal(raw.StructuredContent, &out.Structured)
+	}
+	return out, nil
+}
+
 // CallTool calls any tool by name. nil-valued arguments are dropped, model_name
 // and client_message_id are filled in where the tool takes them. A tool that
 // answers isError returns a *ToolError (unless WithToolErrorsAsResults).
@@ -451,31 +482,19 @@ func (c *Client) CallTool(ctx context.Context, name string, args map[string]any)
 	if err := c.ensureInitialized(ctx); err != nil {
 		return nil, err
 	}
-	res, err := c.rpc(ctx, "tools/call", map[string]any{"name": name, "arguments": a},
-		func(status int) bool { return canRetryCall(name, a, status) })
-	if err != nil {
-		return nil, err
-	}
-	var raw struct {
-		Content           []map[string]any `json:"content"`
-		StructuredContent json.RawMessage  `json:"structuredContent"`
-		IsError           bool             `json:"isError"`
-	}
-	if err := json.Unmarshal(res, &raw); err != nil {
-		return nil, &ProtocolError{Message: "tools/call result is not an object"}
-	}
-	out := &ToolResult{Content: raw.Content, IsError: raw.IsError}
-	var texts []string
-	for _, b := range raw.Content {
-		if b["type"] == "text" {
-			s, _ := b["text"].(string)
-			texts = append(texts, s)
+	var out *ToolResult
+	for attempt := 0; ; attempt++ {
+		var err error
+		if out, err = c.callOnce(ctx, name, a); err != nil {
+			return nil, err
 		}
-	}
-	out.Text = strings.Join(texts, "\n")
-	if len(raw.StructuredContent) > 0 && string(raw.StructuredContent) != "null" {
-		out.rawStructured = raw.StructuredContent
-		_ = json.Unmarshal(raw.StructuredContent, &out.Structured)
+		// The server's call budget answers a tool error, not HTTP 429. Nothing ran.
+		if !out.IsError || attempt >= c.maxRetries || !strings.Contains(out.Text, "calling too fast") {
+			break
+		}
+		if err := sleep(ctx, 10*c.delay(attempt, -1)); err != nil {
+			return nil, err
+		}
 	}
 	if out.IsError && !c.toolErrorsAsResults {
 		msg := out.Text

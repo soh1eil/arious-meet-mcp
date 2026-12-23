@@ -21,7 +21,7 @@ import {
 
 export const DEFAULT_URL = "https://api.ariousmeet.com/v1/mcp";
 const PROTOCOL_VERSION = "2025-06-18";
-const SDK = "arious-meet-mcp-ts/0.3.0";
+const SDK = "arious-meet-mcp-ts/0.5.0";
 
 type Json = any;
 
@@ -244,7 +244,7 @@ export class AriousClient extends GeneratedTools {
     const result = await this.rpc("initialize", {
       protocolVersion: PROTOCOL_VERSION,
       capabilities: {},
-      clientInfo: { name: "arious-meet-mcp-ts", version: "0.2.0" },
+      clientInfo: { name: "arious-meet-mcp-ts", version: "0.5.0" },
     });
     this.serverInfo = result?.serverInfo ?? {};
     await this.post({ jsonrpc: "2.0", method: "notifications/initialized" }, () => true);
@@ -317,8 +317,19 @@ export class AriousClient extends GeneratedTools {
     }
     if (meta?.clientMessageId && !a.client_message_id) a.client_message_id = uuid();
     await this.ensureInitialized();
-    const result = await this.rpc("tools/call", { name, arguments: a }, (s) => this.canRetry(name, a, s), opts.signal);
-    const res = toToolResult(result);
+    let res: ToolResult;
+    for (let attempt = 0; ; attempt++) {
+      const result = await this.rpc(
+        "tools/call",
+        { name, arguments: a },
+        (s) => this.canRetry(name, a, s),
+        opts.signal,
+      );
+      res = toToolResult(result);
+      // The server's call budget answers a tool error, not HTTP 429. Nothing ran.
+      if (!res.isError || attempt >= this.maxRetries || !res.text.includes("calling too fast")) break;
+      await sleep(10 * this.delay(attempt, null), opts.signal);
+    }
     if (res.isError && this.throwOnToolError) {
       if (isCheckpointConflict(res.structured)) {
         throw new ContextConflict(res.text || "context conflict", res.structured as CheckpointConflict, res);

@@ -85,7 +85,7 @@ func TestHandshakeListAndTypedCalls(t *testing.T) {
 			ctx := context.Background()
 			c := mk(t, tok(), mode)
 			tools, err := c.ListTools(ctx)
-			if err != nil || len(tools) != 143 {
+			if err != nil || len(tools) != 278 {
 				t.Fatalf("tools=%d err=%v", len(tools), err)
 			}
 			if c.ServerInfo["name"] != "arious-agents" {
@@ -187,6 +187,18 @@ func TestRetries(t *testing.T) {
 	_, err = mk(t, tok(), "ratelimit", ariousmcp.WithMaxRetries(0)).Whoami(ctx, ariousmcp.WhoamiArgs{})
 	var rl *ariousmcp.RateLimitError
 	if !errors.As(err, &rl) || rl.RetryAfterSeconds != 0 {
+		t.Fatalf("got %v", err)
+	}
+}
+
+func TestCallBudgetRefusalIsRetried(t *testing.T) {
+	ctx := context.Background()
+	if _, err := mk(t, tok(), "toofast").Whoami(ctx, ariousmcp.WhoamiArgs{}); err != nil {
+		t.Fatal(err)
+	}
+	_, err := mk(t, tok(), "toofast", ariousmcp.WithMaxRetries(0)).Whoami(ctx, ariousmcp.WhoamiArgs{})
+	var te *ariousmcp.ToolError
+	if !errors.As(err, &te) {
 		t.Fatalf("got %v", err)
 	}
 }

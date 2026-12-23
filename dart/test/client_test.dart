@@ -26,17 +26,25 @@ void main() {
         timeout: const Duration(seconds: 10),
       );
 
+  test('a "calling too fast" tool error is waited out and retried', () async {
+    final s = await MockServer.start(mode: 'toofast');
+    final c = mk(s);
+    expect((await c.whoami()).isError, isFalse);
+    c.close();
+    await s.stop();
+  });
+
   for (final mode in ['json', 'sse']) {
     group('mode $mode', () {
       late MockServer s;
       setUp(() => s = mode == 'json' ? json : sse);
 
-      test('initialize and list all 143 tools', () async {
+      test('initialize and list all 278 tools', () async {
         final c = mk(s);
         final info = await c.initialize();
         expect(info['serverInfo'], isA<Map>());
         final tools = await c.listTools();
-        expect(tools.length, 143);
+        expect(tools.length, 278);
         expect(tools.map((t) => t['name']), containsAll(toolNames));
         c.close();
       });

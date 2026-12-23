@@ -414,9 +414,20 @@ impl Client {
         if args.contains_key("client_message_id") {
             safe = true;
         }
-        let res = self
-            .rpc("tools/call", json!({"name": name, "arguments": args}), safe)
-            .await?;
+        let params = json!({"name": name, "arguments": args});
+        let mut res = self.rpc("tools/call", params.clone(), safe).await?;
+        // The server's call budget answers a tool error, not HTTP 429. Nothing ran.
+        for attempt in 0..self.inner.max_retries {
+            let refused = res.get("isError").and_then(Value::as_bool).unwrap_or(false)
+                && res["content"][0]["text"]
+                    .as_str()
+                    .is_some_and(|t| t.contains("calling too fast"));
+            if !refused {
+                break;
+            }
+            tokio::time::sleep(self.delay(attempt, None) * 10).await;
+            res = self.rpc("tools/call", params.clone(), safe).await?;
+        }
         let content: Vec<Value> = res
             .get("content")
             .and_then(Value::as_array)

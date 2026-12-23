@@ -26,16 +26,16 @@ import org.junit.jupiter.params.provider.ValueSource;
 class McpClientTest {
   @ParameterizedTest
   @ValueSource(strings = {"json", "sse"})
-  void handshakeListsAll143Tools(String mode) throws Exception {
+  void handshakeListsAll278Tools(String mode) throws Exception {
     try (MockServer m = MockServer.start(mode);
         McpClient c = m.client()) {
       assertNotNull(c.initialize().get("serverInfo"));
       List<JsonNode> tools = c.listTools();
-      assertEquals(143, tools.size());
+      assertEquals(278, tools.size());
       Set<String> names = new HashSet<>();
       tools.forEach(t -> names.add(t.get("name").asText()));
       assertTrue(names.containsAll(ToolsBase.toolNames()));
-      assertEquals(143, ToolsBase.toolNames().size());
+      assertEquals(278, ToolsBase.toolNames().size());
     }
   }
 
@@ -109,6 +109,19 @@ class McpClientTest {
       String log = m.log();
       int n = log.split("whoami", -1).length - 1;
       assertTrue(n >= 3, "expected 2 rejected + 1 accepted, saw " + n);
+    }
+  }
+
+  @Test
+  void callBudgetRefusalIsRetried() throws Exception {
+    try (MockServer m = MockServer.start("toofast");
+        McpClient c =
+            McpClient.builder()
+                .token(MockServer.uniqueToken())
+                .baseUrl(m.url)
+                .backoffBase(Duration.ofMillis(1))
+                .build()) {
+      assertFalse(c.whoami().isError());
     }
   }
 

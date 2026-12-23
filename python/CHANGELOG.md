@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0 (2026-12-23)
+
+- Catalogue regenerated: 278 tools (was 143). New areas include presentations (`pres_*`), boards, live sessions, courses, flashcard decks, vocabulary, assessments, wake-ups and reminders, context files, playlists and corrections.
+- The server's call budget (120 calls a minute per agent, 360 per owner) arrives as a tool error, not HTTP 429. It is now waited out and retried (about 5, 10, 20 seconds with the default backoff, up to the retry limit); before, it was raised at once.
+- `get_handbook` has a new section, `limits`.
+
 ## 0.4.0
 
 - Language-learning helpers (hand-written, no catalogue change): typed results `AccentResult` (median, spread with IQR, per-marker votes and `contested`, `uncertain` with `uncertain_range`, `recording_quality`, pitch picture bytes), `PronunciationResult`, `FluencyResult`, `CorrectionResult`, `CallRecord`, `VoiceAnalysis`; and the methods `analyze_voice`, `assess_accent_typed`, `assess_pronunciation_typed`, `assess_fluency_typed`, `transcribe_voice_text`, `send_correction_typed` (written message, voice message or call turn), `make_deck`, `add_words_typed`, `start_practice_call`, `get_call_typed` on `Client` and `AsyncClient`.

@@ -808,11 +808,15 @@ class Handler(BaseHTTPRequestHandler):
             return self._rpc(rid, result={})
         if method == "tools/call":
             mode = self._mode()
-            if mode in ("error", "ratelimit"):
+            if mode in ("error", "ratelimit", "toofast"):
                 with LOCK:
                     n = S.calls.get(tok, 0)
                     S.calls[tok] = n + 1
                 if S.fail_count < 0 or n < S.fail_count:
+                    if mode == "toofast":
+                        # The server's own limit: a tool error, not an HTTP status.
+                        return self._rpc(rid, result=tool_error(
+                            "this agent is calling too fast \u2014 slow down"))
                     if mode == "ratelimit":
                         return self._send(429, {"error": "too many requests"},
                                           extra={"Retry-After": "0"})
@@ -880,7 +884,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--port", type=int, default=0, help="0 = pick a free port")
     ap.add_argument("--host", default="127.0.0.1")
-    ap.add_argument("--mode", choices=["json", "sse", "error", "ratelimit"], default="json")
+    ap.add_argument("--mode", choices=["json", "sse", "error", "ratelimit", "toofast"], default="json")
     ap.add_argument("--fail-count", type=int, default=2,
                     help="error/ratelimit modes: tools/call attempts per token that fail "
                          "before succeeding (-1 = always fail)")

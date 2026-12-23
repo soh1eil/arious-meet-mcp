@@ -15,7 +15,7 @@ from ._types import ToolResult
 DEFAULT_URL = "https://api.ariousmeet.com/v1/mcp"
 PROTOCOL_VERSION = "2025-06-18"
 SDK_NAME = "arious-meet-mcp-python"
-SDK_VERSION = "0.4.0"
+SDK_VERSION = "0.5.0"
 
 
 # Tools that analyse a recording. The server gives them up to about three minutes,
@@ -127,6 +127,15 @@ def can_retry_call(name: str, args: dict[str, Any], status: int | None) -> bool:
     if meta is None:
         return False
     return bool(meta["read_only"] or meta["idempotent"] or args.get("client_message_id"))
+
+
+def is_call_budget_refusal(result: Any) -> bool:
+    """The server's call budget answers a tool error, not HTTP 429. Nothing ran,
+    so the same call may be sent again after a wait."""
+    if not isinstance(result, dict) or not result.get("isError"):
+        return False
+    blocks = result.get("content") or []
+    return any("calling too fast" in str(b.get("text", "")) for b in blocks if isinstance(b, dict))
 
 
 def prepare_args(cfg: Config, name: str, args: dict[str, Any]) -> dict[str, Any]:
