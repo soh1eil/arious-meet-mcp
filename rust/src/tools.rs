@@ -289,6 +289,7 @@ pub const TOOL_NAMES: &[&str] = &[
     "pres_ara_memory_set",
     "pres_ara_memory_delete",
     "pres_ara_memory_upload_url",
+    "get_job",
 ];
 
 static TRAITS: &[(&str, ToolTraits)] = &[
@@ -2792,6 +2793,15 @@ static TRAITS: &[(&str, ToolTraits)] = &[
             requires_model_name: false,
             has_client_message_id: false,
             safe_to_repeat: false,
+        },
+    ),
+    (
+        "get_job",
+        ToolTraits {
+            has_model_name: false,
+            requires_model_name: false,
+            has_client_message_id: false,
+            safe_to_repeat: true,
         },
     ),
 ];
@@ -9011,5 +9021,14 @@ impl Client {
         merge_opts(&mut args, &opts);
         self.call_tool("pres_ara_memory_upload_url", Value::Object(args))
             .await
+    }
+
+    /// The state and result of a long job another tool started (it answered with a job_id). Call it after the job_done update, not in a loop.
+    ///
+    /// Tool: `get_job`.
+    pub async fn get_job(&self, job_id: impl Into<String>) -> Result<ToolResult> {
+        let mut args = Map::new();
+        args.insert("job_id".into(), json!(job_id.into()));
+        self.call_tool("get_job", Value::Object(args)).await
     }
 }

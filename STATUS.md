@@ -1,5 +1,9 @@
 # Arious Meet MCP SDKs: status
 
+## 0.6.0 (2026-12-24)
+
+279 tools, generated from the released server. The call budget refusal's `retry_after` is honoured. Mock suites passed in all seven languages.
+
 ## 0.5.0 (2026-12-23)
 
 278 tools, generated from the server's own tool registry. Mock suites passed: Python 64, TypeScript 31, Go (with -race), Java 35, Dart 44, Rust, C# 36. The "calling too fast" retry is covered in every language. The older table below records 0.3.0.

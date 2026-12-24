@@ -288,6 +288,7 @@ internal static class ToolTraitsTable
         ["pres_ara_memory_set"] = new(false, false, false, true),
         ["pres_ara_memory_delete"] = new(false, false, false, true),
         ["pres_ara_memory_upload_url"] = new(false, false, false, false),
+        ["get_job"] = new(false, false, false, true),
     };
 
     public static bool TryGet(string name, out ToolTraits traits) => Table.TryGetValue(name, out traits);
@@ -5052,6 +5053,18 @@ public sealed partial class McpClient
         Put(a, "mime", mime);
         Put(a, "title", title);
         return CallToolAsync("pres_ara_memory_upload_url", a, true, ct);
+    }
+
+    /// <summary>
+    /// The state and result of a long job another tool started (it answered with a job_id). Call it after the job_done update, not in a loop.
+    /// </summary>
+    /// <param name="jobId"></param>
+    /// <param name="ct">Cancellation token.</param>
+    public Task<ToolResult> GetJobAsync(string jobId, CancellationToken ct = default)
+    {
+        var a = new JsonObject();
+        Put(a, "job_id", jobId);
+        return CallToolAsync("get_job", a, true, ct);
     }
 
 }

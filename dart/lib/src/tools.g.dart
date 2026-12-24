@@ -298,6 +298,7 @@ const Map<String, ToolTraits> toolTraits = {
   'pres_ara_memory_set': ToolTraits(safeToRepeat: true),
   'pres_ara_memory_delete': ToolTraits(safeToRepeat: true),
   'pres_ara_memory_upload_url': ToolTraits(),
+  'get_job': ToolTraits(safeToRepeat: true),
 };
 
 /// Names of every tool this SDK was generated for.
@@ -580,6 +581,7 @@ const List<String> toolNames = [
   'pres_ara_memory_set',
   'pres_ara_memory_delete',
   'pres_ara_memory_upload_url',
+  'get_job',
 ];
 
 /// One typed method per server tool. Required arguments are `required`
@@ -7338,5 +7340,13 @@ extension AriousTools on McpClient {
         'room_id': roomId,
         'size': size,
         'title': title,
+      });
+
+  /// The state and result of a long job another tool started (it answered with
+  /// a job_id). Call it after the job_done update, not in a loop.
+  ///
+  /// Tool: `get_job`.
+  Future<ToolResult> getJob({required String jobId}) => callTool('get_job', {
+        'job_id': jobId,
       });
 }

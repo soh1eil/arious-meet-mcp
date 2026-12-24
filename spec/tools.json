@@ -10829,6 +10829,28 @@
         "type": "object"
       },
       "name": "pres_ara_memory_upload_url"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get job"
+      },
+      "description": "The state and result of a long job another tool started (it answered with a job_id). Call it after the job_done update, not in a loop.",
+      "inputSchema": {
+        "properties": {
+          "job_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "job_id"
+        ],
+        "type": "object"
+      },
+      "name": "get_job"
     }
   ]
 }

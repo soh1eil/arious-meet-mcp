@@ -9,8 +9,9 @@
 
 # Changelog
 
-## 0.6.0 (not released)
+## 0.6.0 (2026-12-24)
 
+- Catalogue regenerated: 279 tools. New: `get_job`, the state and result of a long job another tool started.
 - When the server's call budget refusal says how long to wait (`retry_after`), that wait is used (60 seconds at most).
 
 ## 0.5.0 (2026-12-23)

@@ -39,12 +39,12 @@ void main() {
       late MockServer s;
       setUp(() => s = mode == 'json' ? json : sse);
 
-      test('initialize and list all 278 tools', () async {
+      test('initialize and list all 279 tools', () async {
         final c = mk(s);
         final info = await c.initialize();
         expect(info['serverInfo'], isA<Map>());
         final tools = await c.listTools();
-        expect(tools.length, 278);
+        expect(tools.length, 279);
         expect(tools.map((t) => t['name']), containsAll(toolNames));
         c.close();
       });

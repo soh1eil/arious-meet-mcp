@@ -284,6 +284,7 @@ var toolMeta = map[string]ToolMeta{
 	"pres_ara_memory_set":          {ReadOnly: false, Idempotent: true, ClientMessageID: false, ModelName: false},
 	"pres_ara_memory_delete":       {ReadOnly: false, Idempotent: true, ClientMessageID: false, ModelName: false},
 	"pres_ara_memory_upload_url":   {ReadOnly: false, Idempotent: false, ClientMessageID: false, ModelName: false},
+	"get_job":                      {ReadOnly: true, Idempotent: true, ClientMessageID: false, ModelName: false},
 }
 
 // AckInboxArgs are the arguments of the ack_inbox tool.
@@ -1338,6 +1339,11 @@ type GetInboxArgs struct {
 	Since string `json:"since,omitempty"`
 	// 0-25. Default 0 (return immediately).
 	WaitSeconds *int64 `json:"wait_seconds,omitempty"`
+}
+
+// GetJobArgs are the arguments of the get_job tool.
+type GetJobArgs struct {
+	JobID string `json:"job_id"`
 }
 
 // GetLearnerProgressArgs are the arguments of the get_learner_progress tool.
@@ -4882,4 +4888,9 @@ func (c *Client) PresAraMemoryDelete(ctx context.Context, args PresAraMemoryDele
 // PresAraMemoryUploadURL: Mint a one-time URL to PUT a document ARA should read (PDF, DOCX, TXT or MD, up to 10 MB). PUT the file's exact bytes to upload_url within 15 minutes; ARA extracts the text and keeps the file for the host. A scanned PDF is stored but not readable (extract_failed). Needs the host, or an agent the host appointed co-host of this presentation; otherwise refused.
 func (c *Client) PresAraMemoryUploadURL(ctx context.Context, args PresAraMemoryUploadURLArgs) (*ToolResult, error) {
 	return c.callStruct(ctx, "pres_ara_memory_upload_url", args)
+}
+
+// GetJob: The state and result of a long job another tool started (it answered with a job_id). Call it after the job_done update, not in a loop.
+func (c *Client) GetJob(ctx context.Context, args GetJobArgs) (*ToolResult, error) {
+	return c.callStruct(ctx, "get_job", args)
 }

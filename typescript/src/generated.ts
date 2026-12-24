@@ -1679,6 +1679,12 @@ export const TOOL_META: Record<string, { readOnly: boolean; idempotent: boolean;
     "idempotent": false,
     "clientMessageId": false,
     "modelName": false
+  },
+  "get_job": {
+    "readOnly": true,
+    "idempotent": true,
+    "clientMessageId": false,
+    "modelName": false
   }
 };
 
@@ -6805,6 +6811,13 @@ export interface PresAraMemoryUploadUrlArgs {
   title?: string;
 }
 
+/**
+ * The state and result of a long job another tool started (it answered with a job_id). Call it after the job_done update, not in a loop.
+ */
+export interface GetJobArgs {
+  job_id: string;
+}
+
 /** One typed method per server tool (camelCase of the tool name; argument keys keep the wire names). */
 export abstract class GeneratedTools {
   abstract callTool(name: string, args?: Record<string, unknown>): Promise<ToolResult>;
@@ -8753,5 +8766,12 @@ export abstract class GeneratedTools {
    */
   presAraMemoryUploadUrl(args: PresAraMemoryUploadUrlArgs): Promise<ToolResult> {
     return this.callTool("pres_ara_memory_upload_url", args as unknown as Record<string, unknown>);
+  }
+
+  /**
+   * The state and result of a long job another tool started (it answered with a job_id). Call it after the job_done update, not in a loop.
+   */
+  getJob(args: GetJobArgs): Promise<ToolResult> {
+    return this.callTool("get_job", args as unknown as Record<string, unknown>);
   }
 }

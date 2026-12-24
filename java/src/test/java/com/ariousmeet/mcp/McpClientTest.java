@@ -26,16 +26,16 @@ import org.junit.jupiter.params.provider.ValueSource;
 class McpClientTest {
   @ParameterizedTest
   @ValueSource(strings = {"json", "sse"})
-  void handshakeListsAll278Tools(String mode) throws Exception {
+  void handshakeListsAll279Tools(String mode) throws Exception {
     try (MockServer m = MockServer.start(mode);
         McpClient c = m.client()) {
       assertNotNull(c.initialize().get("serverInfo"));
       List<JsonNode> tools = c.listTools();
-      assertEquals(278, tools.size());
+      assertEquals(279, tools.size());
       Set<String> names = new HashSet<>();
       tools.forEach(t -> names.add(t.get("name").asText()));
       assertTrue(names.containsAll(ToolsBase.toolNames()));
-      assertEquals(278, ToolsBase.toolNames().size());
+      assertEquals(279, ToolsBase.toolNames().size());
     }
   }
 

@@ -295,6 +295,7 @@ public abstract class ToolsBase {
     TRAITS.put("pres_ara_memory_set", new Traits(false, false, false, true));
     TRAITS.put("pres_ara_memory_delete", new Traits(false, false, false, true));
     TRAITS.put("pres_ara_memory_upload_url", new Traits(false, false, false, false));
+    TRAITS.put("get_job", new Traits(false, false, false, true));
   }
 
   static Traits traits(String name) {
@@ -7585,6 +7586,20 @@ public abstract class ToolsBase {
       a.putAll(options);
     }
     return callTool("pres_ara_memory_upload_url", a);
+  }
+
+  /**
+   * The state and result of a long job another tool started (it answered with a job_id). Call it after the job_done update, not in a loop.
+   *
+   * <p>Tool: {@code get_job}.
+   *
+   * @param jobId required
+   * @return the tool result; throws {@link McpException.Tool} when the tool answers isError
+   */
+  public ToolResult getJob(String jobId) {
+    Map<String, Object> a = new LinkedHashMap<>();
+    a.put("job_id", jobId);
+    return callTool("get_job", a);
   }
 
 }

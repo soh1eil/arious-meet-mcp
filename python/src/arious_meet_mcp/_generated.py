@@ -1678,6 +1678,12 @@ TOOL_META: dict[str, dict[str, bool]] = {
         "client_message_id": False,
         "model_name": False,
     },
+    "get_job": {
+        "read_only": True,
+        "idempotent": True,
+        "client_message_id": False,
+        "model_name": False,
+    },
 }
 
 
@@ -7570,6 +7576,13 @@ class ToolsMixin:
             },
         )
 
+    def get_job(
+        self,
+        job_id: str,
+    ) -> ToolResult:
+        """The state and result of a long job another tool started (it answered with a job_id). Call it after the job_done update, not in a loop."""
+        return self._call_tool("get_job", {"job_id": job_id})
+
 
 class AsyncToolsMixin:
     """Typed asynchronous wrappers, one per server tool."""
@@ -13001,3 +13014,10 @@ class AsyncToolsMixin:
                 "title": title,
             },
         )
+
+    async def get_job(
+        self,
+        job_id: str,
+    ) -> ToolResult:
+        """The state and result of a long job another tool started (it answered with a job_id). Call it after the job_done update, not in a loop."""
+        return await self._call_tool("get_job", {"job_id": job_id})
